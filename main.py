@@ -19,7 +19,7 @@ from pydantic import BaseModel
 from pathlib import Path
 from typing import Optional, List
 from dotenv import load_dotenv
-from sentence_transformers import SentenceTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 load_dotenv()
@@ -116,9 +116,41 @@ STATIC_DIR = BASE_DIR / "static"
 # Serve HTML/CSS/JS from the static folder
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
-print("Loading sentence transformer model...")
-embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
-print("Model ready")
+# Lazy-load SentenceTransformer ONLY when explicitly enabled (USE_SENTENCE_TRANSFORMERS=1)
+# Default uses lightweight scikit-learn TF-IDF so the app runs easily under 512MB RAM on Render Free tier.
+_USE_ST = os.getenv("USE_SENTENCE_TRANSFORMERS", "").strip() == "1"
+_embedding_model = None
+
+
+def _get_embedding_model():
+    global _embedding_model
+    if _USE_ST and _embedding_model is None:
+        try:
+            from sentence_transformers import SentenceTransformer
+            print("Loading sentence transformer model...")
+            _embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+            print("Model ready")
+        except Exception as e:
+            print(f"SentenceTransformer unavailable ({e}); using TF-IDF.")
+            return None
+    return _embedding_model
+
+
+def _compute_similarity_scores(rated_texts: List[str], weights: np.ndarray, candidate_texts: List[str]) -> np.ndarray:
+    model = _get_embedding_model()
+    if model is not None:
+        rated_embeddings = model.encode(rated_texts)
+        taste_vector = np.average(rated_embeddings, axis=0, weights=weights)
+        candidate_embeddings = model.encode(candidate_texts)
+        return cosine_similarity([taste_vector], candidate_embeddings)[0]
+
+    vectorizer = TfidfVectorizer(stop_words="english", max_features=5000, ngram_range=(1, 2))
+    matrix = vectorizer.fit_transform(rated_texts + candidate_texts)
+    n_rated = len(rated_texts)
+    rated_vecs = matrix[:n_rated].toarray()
+    candidate_vecs = matrix[n_rated:].toarray()
+    taste_vector = np.average(rated_vecs, axis=0, weights=weights)
+    return cosine_similarity([taste_vector], candidate_vecs)[0]
 
 claude_client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY) if ANTHROPIC_API_KEY else None
 
@@ -251,7 +283,10 @@ def page_login():
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "model": "all-MiniLM-L6-v2"}
+    return {
+        "status": "ok",
+        "model": "all-MiniLM-L6-v2" if (_USE_ST and _embedding_model is not None) else "tfidf-cosine",
+    }
 
 
 # ───────────── API ─────────────
@@ -321,17 +356,13 @@ def recommend_books(request: RecommendRequest):
     if not request.ratings:
         raise HTTPException(status_code=400, detail="Provide at least one rated book.")
 
-    # 1. Embed rated books
-    rated_embeddings = embedding_model.encode([r.description for r in request.ratings])
-
-    # 2. Weighted taste vector
+    # 1. Validate rating weights
     weights = np.array([r.rating for r in request.ratings], dtype=float)
     if weights.sum() == 0:
         raise HTTPException(status_code=400, detail="Ratings must be 1-5.")
     weights = weights / weights.sum()
-    taste_vector = np.average(rated_embeddings, axis=0, weights=weights)
 
-    # 3. Candidate pool from Google Books
+    # 2. Candidate pool from Google Books / Open Library
     candidates = []
     seen = {r.title.lower() for r in request.ratings}
     for query in _build_candidate_queries(request.ratings):
@@ -346,11 +377,10 @@ def recommend_books(request: RecommendRequest):
     if not candidates:
         raise HTTPException(status_code=404, detail="Could not find candidate books.")
 
-    # 4. Embed candidates
-    candidate_embeddings = embedding_model.encode([c["description"] for c in candidates])
-
-    # 5. Cosine similarity
-    scores = cosine_similarity([taste_vector], candidate_embeddings)[0]
+    # 3. Compute taste-vector similarity (lightweight TF-IDF by default, or MiniLM if enabled)
+    rated_texts = [f"{r.title} {r.author} {r.description}" for r in request.ratings]
+    candidate_texts = [f"{c['title']} {' '.join(c.get('authors') or [])} {c['description']}" for c in candidates]
+    scores = _compute_similarity_scores(rated_texts, weights, candidate_texts)
     top_indices = np.argsort(scores)[::-1][: request.max_results]
 
     top_books = []

@@ -3,6 +3,5 @@ uvicorn
 requests
 numpy
 anthropic
-sentence-transformers
 scikit-learn
 python-dotenv
