@@ -1,0 +1,2 @@
+# Readprint-Your-quiet-sanctuary-for-curated-literary-discoveries-saved-reads-and-thoughtful-insights.
+This is a virtual curated library where basically you search a book and you will get everything like published on and also the year it was published and also how many stars it has and total pages. you can add into your To-Be-Reading list and also mark as saved and Already Read books. From here you can see where you read online and buy it.
