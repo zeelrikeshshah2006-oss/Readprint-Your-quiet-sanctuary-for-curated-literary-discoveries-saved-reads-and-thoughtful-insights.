@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ReadPrint logo">
+  <defs>
+    <linearGradient id="rpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9710c"/>
+      <stop offset="100%" stop-color="#7c3e00"/>
+    </linearGradient>
+    <linearGradient id="rpPage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf5"/>
+      <stop offset="100%" stop-color="#f3e2d2"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#rpBg)"/>
+  <!-- Open book left page -->
+  <path d="M15 21 C20 18.5, 27 19.5, 31.2 22.8 L31.2 46 C26.8 43, 20.2 42.5, 15 44.5 Z" fill="url(#rpPage)"/>
+  <!-- Open book right page -->
+  <path d="M49 21 C44 18.5, 37 19.5, 32.8 22.8 L32.8 46 C37.2 43, 43.8 42.5, 49 44.5 Z" fill="url(#rpPage)"/>
+  <!-- Subtle page lines -->
+  <path d="M19 27.5 Q24 26 28 28" stroke="#c7a07e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M19 32.5 Q24 31 28 33" stroke="#c7a07e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M19 37.5 Q24 36 28 38" stroke="#c7a07e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M36 28 Q40 26 45 27.5" stroke="#c7a07e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M36 33 Q40 31 45 32.5" stroke="#c7a07e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M36 38 Q40 36 45 37.5" stroke="#c7a07e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <!-- Bookmark ribbon -->
+  <path d="M39 14 L44.5 14 L44.5 29 L41.75 26.2 L39 29 Z" fill="#ffd9a0"/>
+  <!-- Spine crease -->
+  <rect x="31" y="22.4" width="2" height="24.2" rx="1" fill="#8f4a07" opacity="0.55"/>
+</svg>

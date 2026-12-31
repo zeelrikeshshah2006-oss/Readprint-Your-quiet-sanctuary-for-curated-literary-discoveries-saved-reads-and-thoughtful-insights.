@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReadPrint - Genres</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/shared.css?v=6">
+
+    <style>
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #fff8f5;
+            color: #221a15;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+
+        /* =========================
+           COMMON STYLES
+        ========================= */
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: "Inter", sans-serif;
+            border: none;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        .material-symbols-outlined {
+            font-size: 24px;
+            vertical-align: middle;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 1000;
+
+            background: rgba(255, 248, 245, 0.88);
+            backdrop-filter: blur(18px);
+
+            box-shadow: 0 1px 8px rgba(51, 42, 37, 0.04);
+        }
+
+        .header-inner {
+            height: 80px;
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Logo */
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-area img {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-name {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #8d4b00;
+        }
+
+
+        /* Navigation */
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #554336;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #221a15;
+        }
+
+        nav a.active {
+            color: #8d4b00;
+            font-weight: 700;
+        }
+
+
+        /* Header Right */
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .theme-btn {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: transparent;
+            border-radius: 50%;
+
+            color: #554336;
+
+            transition: 0.3s;
+        }
+
+        .theme-btn:hover {
+            background: #f5e5dd;
+        }
+
+        .header-divider {
+            width: 1px;
+            height: 24px;
+            background: #dbc2b0;
+        }
+
+        .profile-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #b15f00;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(51, 42, 37, 0.14);
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        main {
+            padding-top: 80px;
+            min-height: 100vh;
+            background: #fff8f5;
+        }
+
+        .main-content {
+            padding-bottom: 64px;
+        }
+
+
+        /* =========================
+           PAGE INTRO
+        ========================= */
+
+        .page-intro {
+            padding-top: 48px;
+            margin-bottom: 32px;
+        }
+
+        .page-intro h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 56px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-intro p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #554336;
+            max-width: 650px;
+        }
+
+
+        /* =========================
+           GENRE GRID
+        ========================= */
+
+        .genre-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 24px;
+
+            margin-bottom: 64px;
+        }
+
+
+        /* Genre Card */
+
+        .genre-card {
+            position: relative;
+
+            height: 320px;
+
+            overflow: hidden;
+
+            border-radius: 12px;
+
+            padding: 24px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+
+            box-shadow: 0 2px 8px rgba(51, 42, 37, 0.05);
+
+            transition:
+                transform 0.5s ease,
+                box-shadow 0.5s ease;
+        }
+
+        .genre-card:hover {
+            box-shadow: 0 8px 25px rgba(51, 42, 37, 0.12);
+        }
+
+
+        /* Background image */
+
+        .genre-image {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background-size: cover;
+            background-position: center;
+
+            opacity: 0.40;
+
+            mix-blend-mode: overlay;
+
+            transition: transform 0.7s ease;
+        }
+
+        .genre-card:hover .genre-image {
+            transform: scale(1.05);
+        }
+
+
+        /* Gradient */
+
+        .genre-gradient {
+            position: absolute;
+            inset: 0;
+
+            z-index: 1;
+        }
+
+
+        /* Genre Content */
+
+        .genre-content {
+            position: relative;
+            z-index: 2;
+
+            transform: translateY(16px);
+
+            transition: transform 0.5s ease;
+        }
+
+        .genre-card:hover .genre-content {
+            transform: translateY(0);
+        }
+
+        .genre-content h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 32px;
+            line-height: 1.3;
+            font-weight: 600;
+        }
+
+        .genre-content p {
+            font-size: 16px;
+            line-height: 1.6;
+
+            margin-top: 8px;
+
+            opacity: 0;
+
+            transition:
+                opacity 0.5s ease;
+
+            transition-delay: 0.1s;
+        }
+
+        .genre-card:hover .genre-content p {
+            opacity: 1;
+        }
+
+
+        /* Explore */
+
+        .explore-link {
+            margin-top: 16px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            letter-spacing: 0.08em;
+
+            opacity: 0;
+
+            transition:
+                opacity 0.5s ease,
+                transform 0.3s ease;
+        }
+
+        .genre-card:hover .explore-link {
+            opacity: 1;
+        }
+
+        .explore-link:hover .material-symbols-outlined {
+            transform: translateX(4px);
+        }
+
+        .explore-link .material-symbols-outlined {
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+
+        /* =========================
+           INDIVIDUAL GENRE COLORS
+        ========================= */
+
+        .romance {
+            background: #C2A3A3;
+        }
+
+        .romance .genre-gradient {
+            background: linear-gradient(to top,
+                    rgba(194, 163, 163, 0.95),
+                    rgba(194, 163, 163, 0.2),
+                    transparent);
+        }
+
+        .romance h2,
+        .romance .explore-link {
+            color: #3D2626;
+        }
+
+        .romance p {
+            color: #593E3E;
+        }
+
+
+        /* Fantasy */
+
+        .fantasy {
+            background: #8FA393;
+        }
+
+        .fantasy .genre-gradient {
+            background: linear-gradient(to top,
+                    rgba(143, 163, 147, 0.95),
+                    rgba(143, 163, 147, 0.2),
+                    transparent);
+        }
+
+        .fantasy h2,
+        .fantasy .explore-link {
+            color: #1E3022;
+        }
+
+        .fantasy p {
+            color: #2A4531;
+        }
+
+
+        /* Mystery */
+
+        .mystery {
+            background: #8C5E62;
+        }
+
+        .mystery .genre-gradient {
+            background: linear-gradient(to top,
+                    rgba(140, 94, 98, 0.95),
+                    rgba(140, 94, 98, 0.2),
+                    transparent);
+        }
+
+        .mystery h2,
+        .mystery .explore-link {
+            color: #fffbff;
+        }
+
+        .mystery p {
+            color: #F0D5D8;
+        }
+
+
+        /* Thriller */
+
+        .thriller {
+            background: #4A3B32;
+        }
+
+        .thriller .genre-gradient {
+            background: linear-gradient(to top,
+                    rgba(74, 59, 50, 0.95),
+                    rgba(74, 59, 50, 0.2),
+                    transparent);
+        }
+
+        .thriller h2,
+        .thriller .explore-link {
+            color: #F6EBDD;
+        }
+
+        .thriller p {
+            color: #D8C7B8;
+        }
+
+
+        /* Biography */
+
+        .biography {
+            background: #9A9B73;
+        }
+
+        .biography .genre-gradient {
+            background: linear-gradient(to top,
+                    rgba(154, 155, 115, 0.95),
+                    rgba(154, 155, 115, 0.2),
+                    transparent);
+        }
+
+        .biography h2,
+        .biography .explore-link {
+            color: #282914;
+        }
+
+        .biography p {
+            color: #3E4024;
+        }
+
+
+        /* =========================
+           ACTIVE GENRE
+        ========================= */
+
+        .active-genre {
+            padding-top: 64px;
+
+            border-top: 1px solid rgba(136, 115, 100, 0.3);
+        }
+
+        .active-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+
+            gap: 16px;
+
+            margin-bottom: 32px;
+        }
+
+        .currently-browsing {
+            font-size: 12px;
+            font-weight: 600;
+
+            letter-spacing: 0.15em;
+
+            color: rgba(85, 67, 54, 0.6);
+
+            text-transform: uppercase;
+
+            display: block;
+
+            margin-bottom: 8px;
+        }
+
+        .active-title {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 36px;
+
+            font-weight: 700;
+        }
+
+        .active-dot {
+            width: 16px;
+            height: 16px;
+
+            border-radius: 50%;
+
+            background: #8FA393;
+        }
+
+
+        /* =========================
+           FILTERS
+        ========================= */
+
+        .filters {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            overflow-x: auto;
+
+            padding-bottom: 8px;
+        }
+
+        .filter {
+            padding: 10px 16px;
+
+            border-radius: 50px;
+
+            white-space: nowrap;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            background: #f5e5dd;
+            color: #554336;
+
+            transition: 0.3s;
+        }
+
+        .filter:hover {
+            background: #efdfd7;
+        }
+
+        .filter.active {
+            background: #e0e5cc;
+            color: #626753;
+        }
+
+        .filter-icon {
+            width: 40px;
+            height: 40px;
+
+            padding: 8px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #f5e5dd;
+            color: #554336;
+        }
+
+        .filter-icon:hover {
+            background: #efdfd7;
+        }
+
+
+        /* =========================
+           BOOK GRID
+        ========================= */
+
+        .book-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            column-gap: 24px;
+            row-gap: 48px;
+        }
+
+        .book-card {
+            cursor: pointer;
+        }
+
+
+        /* Book Cover */
+
+        .book-cover {
+            position: relative;
+
+            width: 100%;
+
+            aspect-ratio: 2 / 3;
+
+            overflow: hidden;
+
+            border-radius: 6px;
+
+            background: #f5e5dd;
+
+            box-shadow: 0 2px 8px rgba(51, 42, 37, 0.08);
+
+            transition:
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+        }
+
+        .book-card:hover .book-cover {
+            box-shadow: 0 15px 30px rgba(51, 42, 37, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+        /* Book cover border */
+
+        .book-cover::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            border-radius: 6px;
+
+            pointer-events: none;
+        }
+
+
+        /* Spine effect */
+
+        .book-cover::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            bottom: 0;
+            left: 0;
+
+            width: 16px;
+
+            background: linear-gradient(to right,
+                    rgba(0, 0, 0, 0.4),
+                    transparent);
+
+            z-index: 2;
+
+            pointer-events: none;
+        }
+
+
+        /* Book Information */
+
+        .book-info {
+            margin-top: 16px;
+        }
+
+        .book-info h3 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 24px;
+
+            line-height: 1.3;
+
+            font-weight: 600;
+
+            color: #221a15;
+        }
+
+        .book-info p {
+            font-size: 16px;
+
+            line-height: 1.6;
+
+            color: #554336;
+
+            margin-top: 4px;
+        }
+
+
+        /* =========================
+           LOAD MORE
+        ========================= */
+
+        .load-more-container {
+            display: flex;
+            justify-content: center;
+
+            margin-top: 48px;
+        }
+
+        .load-more {
+            padding: 12px 32px;
+
+            border-radius: 50px;
+
+            background: #f5e5dd;
+
+            color: #221a15;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            box-shadow: 0 2px 8px rgba(51, 42, 37, 0.05);
+
+            transition: 0.3s;
+        }
+
+        .load-more:hover {
+            background: #efdfd7;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            width: 100%;
+
+            background: #fff1ea;
+
+            border-top: 1px solid rgba(136, 115, 100, 0.1);
+
+            padding: 64px 0 0;
+        }
+
+        .footer-main {
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 0 24px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 24px;
+        }
+
+        .newsletter {
+            max-width: 380px;
+        }
+
+        .newsletter h3 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 24px;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+        }
+
+        .newsletter p {
+            font-size: 16px;
+
+            line-height: 1.6;
+
+            color: #554336;
+        }
+
+        .subscribe-box {
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 16px;
+        }
+
+        .subscribe-box input {
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 10px 16px;
+
+            border: none;
+
+            border-bottom: 1px solid #221a15;
+
+            background: #e7d7cf;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        .subscribe-box button {
+            padding: 10px 24px;
+
+            background: #8d4b00;
+
+            color: white;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .subscribe-box button:hover {
+            background: #b15f00;
+        }
+
+
+        /* Footer Links */
+
+        .footer-links {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 64px;
+        }
+
+        .footer-column {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 16px;
+        }
+
+        .footer-title {
+            font-size: 12px;
+
+            font-weight: 600;
+
+            letter-spacing: 0.15em;
+
+            color: rgba(85, 67, 54, 0.6);
+
+            text-transform: uppercase;
+        }
+
+        .footer-column a {
+            font-size: 16px;
+
+            color: #554336;
+
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #8d4b00;
+        }
+
+
+        /* Copyright */
+
+        .copyright {
+            max-width: 1200px;
+
+            margin: 64px auto 0;
+
+            padding: 16px 24px;
+
+            border-top: 1px solid rgba(136, 115, 100, 0.1);
+
+            text-align: center;
+
+            font-size: 12px;
+
+            color: rgba(85, 67, 54, 0.4);
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            nav {
+                gap: 18px;
+            }
+
+            .genre-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .book-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .active-header {
+                flex-direction: column;
+            }
+
+            .filters {
+                width: 100%;
+            }
+
+            .footer-main {
+                flex-direction: column;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .logo-name {
+                display: none;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .page-intro h1 {
+                font-size: 40px;
+            }
+
+            .page-intro p {
+                font-size: 16px;
+            }
+
+            .genre-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .genre-card {
+                height: 300px;
+            }
+
+            .active-title {
+                font-size: 32px;
+            }
+
+            .book-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px 16px;
+            }
+
+            .book-info h3 {
+                font-size: 20px;
+            }
+
+            .book-info p {
+                font-size: 14px;
+            }
+
+            .footer-links {
+                gap: 30px;
+            }
+        }
+
+
+        @media (max-width: 450px) {
+
+            .container {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .header-inner {
+                padding: 0 16px;
+            }
+
+            .page-intro {
+                padding-top: 32px;
+            }
+
+            .page-intro h1 {
+                font-size: 36px;
+            }
+
+            .book-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .subscribe-box {
+                flex-direction: column;
+            }
+
+            .subscribe-box button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+     HEADER
+========================= -->
+
+    <header>
+
+        <div class="header-inner">
+
+            <!-- Logo -->
+            <div class="logo-area">
+
+                <img class="rp-logo-img" src="/static/logo.svg" alt="ReadPrint Logo">
+
+                <span class="logo-name">
+                    ReadPrint
+                </span>
+
+            </div>
+
+
+            <!-- Navigation -->
+
+            <nav>
+
+                <a href="/">Home</a>
+
+                <a href="/explore">Explore</a>
+
+                <a href="/genre" class="active">
+                    Genres
+                </a>
+
+                <a href="/saved">
+                    Saved Books
+                </a>
+
+                <a href="/read">
+                    Read Books
+                </a>
+
+                <a href="/login">
+                    Login
+                </a>
+
+            </nav>
+
+
+            <!-- Header Right -->
+
+            <div class="header-right">
+
+                <button class="theme-btn" id="themeButton" aria-label="Toggle Theme">
+                    <span class="material-symbols-outlined" id="themeIcon">
+                        dark_mode
+                    </span>
+                </button>
+
+                <div class="header-divider"></div>
+
+                <div class="profile-img rp-avatar-guest" aria-label="Sign in"></div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+     MAIN CONTENT
+========================= -->
+
+    <main>
+
+        <div class="main-content">
+
+            <div class="container">
+
+
+                <!-- Page Introduction -->
+
+                <section class="page-intro">
+
+                    <h1>
+                        Sections
+                    </h1>
+
+                    <p>
+                        Wander the stacks. Each genre holds a different atmosphere,
+                        a different promise.
+                    </p>
+
+                </section>
+
+
+
+                <!-- =========================
+                 GENRE GRID
+            ========================= -->
+
+                <section class="genre-grid">
+
+
+                    <!-- Romance -->
+
+                    <a href="#" class="genre-card romance">
+
+                        <div class="genre-image"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBUkC46rsx8xad-ZoI3gKRxWLcv0SjDZJ8-iiVjA6l1dqHuK2amK54NErtbl8JiArVto27bA7mrcZeRz3TUZzoqpjEmEZIts0Fnd8tUmR9t7x5YcoyBSrQEKhvpAUqsLj8L-q-c_QC_svb1rMxqE8n02iAIDN9048cy37QGsx9TsdPByh9_Gtg3FNcUk_3Hop6QiBpRSOEIQhLnYiB_NQs25nKJCYkHACF_In86t5Qbf4hPm8TSUq-TAg')">
+                        </div>
+
+                        <div class="genre-gradient"></div>
+
+                        <div class="genre-content">
+
+                            <h2>
+                                Romance
+                            </h2>
+
+                            <p>
+                                Affairs of the heart, quiet devotions,
+                                and sweeping passions.
+                            </p>
+
+                            <div class="explore-link">
+
+                                <span>
+                                    EXPLORE
+                                </span>
+
+                                <span class="material-symbols-outlined">
+                                    arrow_forward
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- Fantasy -->
+
+                    <a href="#" class="genre-card fantasy">
+
+                        <div class="genre-image"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDY1zuEhr0K5_i-q81MtOqp2ySi6IroxH3nNYO-Kcuj9pGeJCFP_-98-Rc3vg3ABIEwHSqR8Ts6Bo5-5Lo6Ir6YokPSdgR8rR2CZZd7gLMjp5lPqiQjdrf2DP5v3Mjr8jLeFHIxbpfKHXf4XwqxU71dAPQSTNWhKGp3HdjLnZu02Ep6iPEywj4BAXafjmD7DnYdLSwyXgkyGx9FCl0K1gPRHx1jhgji0h6Q3KIhGtqs39h5prevUCpbdg')">
+                        </div>
+
+                        <div class="genre-gradient"></div>
+
+                        <div class="genre-content">
+
+                            <h2>
+                                Fantasy
+                            </h2>
+
+                            <p>
+                                Otherworldly realms, arcane arts,
+                                and epic quests.
+                            </p>
+
+                            <div class="explore-link">
+
+                                <span>
+                                    EXPLORE
+                                </span>
+
+                                <span class="material-symbols-outlined">
+                                    arrow_forward
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- Mystery -->
+
+                    <a href="#" class="genre-card mystery">
+
+                        <div class="genre-image"
+                            style="background-image: url('https://www.frankieybailey.com/sites/default/files/styles/article_large_image/public/2020-08/vintage-book-and-magnifying-glass-on-wooden-desk.jpg?itok=9viRbVW5')">
+                        </div>
+
+                        <div class="genre-gradient"></div>
+
+                        <div class="genre-content">
+
+                            <h2>
+                                Mystery
+                            </h2>
+
+                            <p>
+                                Clues, red herrings, and the thrill
+                                of the deduction.
+                            </p>
+
+                            <div class="explore-link">
+
+                                <span>
+                                    EXPLORE
+                                </span>
+
+                                <span class="material-symbols-outlined">
+                                    arrow_forward
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- Thriller -->
+
+                    <a href="#" class="genre-card thriller">
+
+                        <div class="genre-image"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcFSJpN1qsBLpjCzRSGxh2c343POKdjFdddRUZjZhfOkoP5Vr3savjGt6NfnJWjfx032W8vgsw8OM_um65rBEfB4I3PKlOQBIBPtFKNy30b3KvYeqUHTABcfZVitnX3-l54zDLsKYIj7P1zcw9goynJttjp_TufJXfbu-N0dwHPkHO9LMSdpgO9dhWQ_pN43yJ09hBaUIdjU4dgBJ4ePpIj6iE14jQJiUVAcYpYOCnCU3VKxfffuxhSA')">
+                        </div>
+
+                        <div class="genre-gradient"></div>
+
+                        <div class="genre-content">
+
+                            <h2>
+                                Thriller
+                            </h2>
+
+                            <p>
+                                Psychological tension and
+                                relentless pacing.
+                            </p>
+
+                            <div class="explore-link">
+
+                                <span>
+                                    EXPLORE
+                                </span>
+
+                                <span class="material-symbols-outlined">
+                                    arrow_forward
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- Biography -->
+
+                    <a href="#" class="genre-card biography">
+
+                        <div class="genre-image"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDdMnn4EZ8aVIFeF_LoClYfba9KXrtHy58QsruVLXWA3DDXfFQtQPAUT2-CdzgfXmFWA4zAcAhi4-OlnA38WaK_kAxaFbWntiVBWYt6jdClUOOPuziu6SEgm4cYvGemCtsbBLF9K0J94cG1jkJCplCs8B9TH2xlXuaulW1hN231g0FXqQVxtvyP8qYzIS9NhrFFMcwA_DF27b1cBUeeSCfsyhtwzEzmTb7aYDlDW8NJvcUtf3iGm-F_5g')">
+                        </div>
+
+                        <div class="genre-gradient"></div>
+
+                        <div class="genre-content">
+
+                            <h2>
+                                Biography &amp; Memoir
+                            </h2>
+
+                            <p>
+                                True accounts of remarkable lives
+                                and pivotal moments.
+                            </p>
+
+                            <div class="explore-link">
+
+                                <span>
+                                    EXPLORE
+                                </span>
+
+                                <span class="material-symbols-outlined">
+                                    arrow_forward
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </section>
+
+
+
+                <!-- =========================
+                 ACTIVE GENRE
+            ========================= -->
+
+                <section class="active-genre">
+
+                    <div class="active-header">
+
+                        <div>
+
+                            <span class="currently-browsing">
+                                Currently Browsing
+                            </span>
+
+                            <h2 class="active-title">
+
+                                <span class="active-dot"></span>
+
+                                Fantasy
+
+                            </h2>
+
+                        </div>
+
+
+                        <!-- Filters -->
+
+                        <div class="filters">
+
+                            <button class="filter active">
+                                High Fantasy
+                            </button>
+
+                            <button class="filter">
+                                Urban Fantasy
+                            </button>
+
+                            <button class="filter">
+                                Magical Realism
+                            </button>
+
+                            <button class="filter-icon">
+
+                                <span class="material-symbols-outlined">
+                                    tune
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                     BOOK GRID
+                ========================= -->
+
+                    <div class="book-grid">
+
+
+                        <!-- Book 1 -->
+
+                        <div class="book-card">
+
+                            <div class="book-cover">
+
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqZaMmxU8cwiTid4euXhRNu8XFr4Rx9048lLEBi2jpYGJLPGoeYympBU1nbr4fQpQbOWnQWxa3Ym_P72zkLUwnz_qn8L45jTxKWvIdCpjWdChVRhVmBiAsspvxJwDnUVjZwz45WgLT2Vpb_kv1woGe7abk45R4Z7ljRsavXPng3oxbKLaHc0s_sTTRSRg1SnV1MaJNpQDl5Vji7EDWLSXc9UJ-nmisBlq85SAYcgujxhvhccbVPZuhA"
+                                    alt="The Name of the Wind">
+
+                            </div>
+
+                            <div class="book-info">
+
+                                <h3>
+                                    The Name of the Wind
+                                </h3>
+
+                                <p>
+                                    Patrick Rothfuss
+                                </p>
+
+                                <span class="rp-pages-pill">
+                                    📄 662 pages
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Book 2 -->
+
+                        <div class="book-card">
+
+                            <div class="book-cover">
+
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFRyPOwAbPMod5aMiBuQOHIZyoa5h_eixsIYaoRoRCd22QoEW2qEzXVbbMM1L6ysB3WMK5ySnoWpPbLFCZESaAxhP5xXHJ57bdOk1vuhq-DrLWiXh72jgrilRr-r04Uej76cdLSDYo32suNPDrjuoMJ-PzoYsak5LuiFavnFjHHd-UY7jtcPbQmHb8KYcdAZR69WyxqrQ-qtO9GtgnN3RYN0Iw9RQWFMZ5Vk1bHPq4e1DqlNP9cWJzew"
+                                    alt="A Wizard of Earthsea">
+
+                            </div>
+
+                            <div class="book-info">
+
+                                <h3>
+                                    A Wizard of Earthsea
+                                </h3>
+
+                                <p>
+                                    Ursula K. Le Guin
+                                </p>
+
+                                <span class="rp-pages-pill">
+                                    📄 198 pages
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Book 3 -->
+
+                        <div class="book-card">
+
+                            <div class="book-cover">
+
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwD72MeYJKXg89ZrISk1wd-GiQaZQh9pfe0YuYTj6uaNnrAXXUs4rcVEH2p8euhtVof0OVzAjteL4DyMx79Kw-OFeizp9qH-QWBe30GoFc6W4YHBrBlwBLuGn7dML3PqKb3P2Q97HtfAHSAbSmWh0FkFHWpR25O9eV-YAm8ud9hvqvDotCg2ALmlogfyIHmo0eWjRwFrwHaTsnlPMzWPXDWYfwbr-hykz4XWu9km9qhw41XNAHBtYwoA"
+                                    alt="Piranesi">
+
+                            </div>
+
+                            <div class="book-info">
+
+                                <h3>
+                                    Piranesi
+                                </h3>
+
+                                <p>
+                                    Susanna Clarke
+                                </p>
+
+                                <span class="rp-pages-pill">
+                                    📄 274 pages
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Book 4 -->
+
+                        <div class="book-card">
+
+                            <div class="book-cover">
+
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDBCP9_zWALMC9pGDS5R2JnAaRKD_Hc8mRttS0LrkP-btTCweId-1a2D5Hwa7T_OZB-B2z_ijL2KWu5qUdZjvYs8lig4g9qsNgrupjYkrWsjgxpNMHeSdsPkrTWSg6ZTWlJBGhkoPowepLg6pR2HBAGT5yKEmL5M-17fB5HWX_3hr0APn5YClSMXS01D--wMvZV55UqJHnlt4pEmFXPUxh0NGdwAnR60Uu91-LCNMiJ4gyttgITnZg2A"
+                                    alt="The Fifth Season">
+
+                            </div>
+
+                            <div class="book-info">
+
+                                <h3>
+                                    The Fifth Season
+                                </h3>
+
+                                <p>
+                                    N.K. Jemisin
+                                </p>
+
+                                <span class="rp-pages-pill">
+                                    📄 512 pages
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Load More -->
+
+                    <div class="load-more-container">
+
+                        <button class="load-more">
+                            Load More Stacks
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =========================
+     FOOTER
+========================= -->
+
+    <footer>
+
+        <div class="footer-main">
+
+
+            <!-- Brand Summary -->
+
+            <div class="newsletter">
+
+                <h3>
+                    ReadPrint
+                </h3>
+
+                <p>
+                    Your quiet sanctuary for curated literary discoveries,
+                    saved reads, and thoughtful insights.
+                </p>
+
+            </div>
+
+
+            <!-- Footer Links -->
+
+            <div class="footer-links">
+
+                <div class="footer-column">
+
+                    <span class="footer-title">
+                        Library
+                    </span>
+
+                    <a href="/">
+                        Home
+                    </a>
+
+                    <a href="/explore">
+                        Explore
+                    </a>
+
+                    <a href="/saved">
+                        Saved Books
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+
+        <div class="copyright">
+
+            © 2024 ReadPrint Literary Sanctuary.
+            All rights reserved.
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================
+     JAVASCRIPT
+========================= -->
+
+    <script>
+
+        let currentGenre = "Fantasy";
+        let currentLimit = 8;
+
+        const genreSubFilters = {
+            "Romance": ["Contemporary Romance", "Historical Romance", "Romantic Comedy"],
+            "Fantasy": ["High Fantasy", "Urban Fantasy", "Magical Realism"],
+            "Mystery": ["Detective Fiction", "Cozy Mystery", "Noir"],
+            "Thriller": ["Psychological Thriller", "Crime Thriller", "Espionage"],
+            "Biography & Memoir": ["Autobiography", "Memoir", "Historical Biography"]
+        };
+
+        const genreApiQuery = {
+            "Romance": "romance",
+            "Fantasy": "fantasy",
+            "Mystery": "mystery",
+            "Thriller": "thriller",
+            "Biography & Memoir": "biography"
+        };
+
+        /* =========================
+           THEME BUTTON (handled uniformly by /static/app.js)
+        ========================= */
+
+        /* =========================
+           RENDER BOOKS & DETAILS LINK
+        ========================= */
+
+        function openBookDetails(book) {
+            sessionStorage.setItem("readprintSelectedBook", JSON.stringify(book));
+            const params = new URLSearchParams();
+            if (book.id) params.set("id", book.id);
+            if (book.title) params.set("title", book.title);
+            window.location.href = "/details?" + params.toString();
+        }
+
+        function renderGenreBooks(books) {
+            const grid = document.querySelector(".book-grid");
+            if (!grid || !books || books.length === 0) return;
+
+            grid.innerHTML = "";
+            books.forEach(book => {
+                const thumb = (book.thumbnail || "").replace(/^http:\/\//i, "https://");
+                const author = (book.authors && book.authors[0]) || "Unknown Author";
+                const normalized = {
+                    id: book.id || "",
+                    title: book.title || "Untitled",
+                    author,
+                    genre: (book.categories && book.categories[0]) || currentGenre,
+                    cover: thumb,
+                    description: book.description || "",
+                    publishedDate: book.publishedDate || "",
+                    pageCount: book.pageCount || "",
+                    isbn: book.isbn || "",
+                    prices: book.prices || {}
+                };
+
+                const card = document.createElement("div");
+                card.className = "book-card";
+                card.style.cursor = "pointer";
+
+                const coverDiv = document.createElement("div");
+                coverDiv.className = "book-cover";
+                const img = document.createElement("img");
+                img.src = thumb || "/static/cover-placeholder.svg";
+                img.alt = normalized.title;
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.src = "/static/cover-placeholder.svg";
+                };
+                coverDiv.appendChild(img);
+
+                const info = document.createElement("div");
+                info.className = "book-info";
+                const h3 = document.createElement("h3");
+                h3.textContent = normalized.title;
+                const p = document.createElement("p");
+                p.textContent = author;
+                const pages = document.createElement("span");
+                pages.className = "rp-pages-pill";
+                pages.textContent = normalized.pageCount
+                    ? ("📄 " + normalized.pageCount + " pages")
+                    : "📄 Pages vary";
+                info.appendChild(h3);
+                info.appendChild(p);
+                info.appendChild(pages);
+
+                card.appendChild(coverDiv);
+                card.appendChild(info);
+                card.addEventListener("click", () => openBookDetails(normalized));
+                grid.appendChild(card);
+            });
+        }
+
+        async function loadGenreBooks(genreName, maxResults = 8, searchQuery = null) {
+            try {
+                const url = searchQuery
+                    ? "/api/search?q=" + encodeURIComponent(searchQuery) + "&max_results=" + maxResults
+                    : "/api/genre/" + encodeURIComponent(genreApiQuery[genreName] || genreName) + "?max_results=" + maxResults;
+                const res = await fetch(url);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.books && data.books.length > 0) {
+                    renderGenreBooks(data.books);
+                }
+            } catch (err) {
+                console.warn("Could not load genre books:", err);
+            }
+        }
+
+        function wireExistingCards() {
+            document.querySelectorAll(".book-card").forEach(card => {
+                card.style.cursor = "pointer";
+                card.addEventListener("click", () => {
+                    const title = card.querySelector("h3")?.textContent.trim() || "";
+                    const author = card.querySelector("p")?.textContent.trim() || "";
+                    const cover = card.querySelector("img")?.src || "";
+                    const pageCount = card.querySelector(".rp-pages-pill")?.textContent.replace(/[^0-9]/g, "") || "";
+                    openBookDetails({ title, author, genre: currentGenre, cover, pageCount });
+                });
+            });
+        }
+
+        function wireFilters() {
+            const filters = document.querySelectorAll(".filter");
+            filters.forEach(function (filter) {
+                filter.addEventListener("click", function () {
+                    filters.forEach(item => item.classList.remove("active"));
+                    this.classList.add("active");
+                    const subGenre = this.textContent.trim();
+                    loadGenreBooks(currentGenre, currentLimit, subGenre);
+                });
+            });
+        }
+
+        function updateSubFilters(genreName) {
+            const container = document.querySelector(".filters");
+            if (!container) return;
+            const iconBtn = container.querySelector(".filter-icon");
+            const labels = genreSubFilters[genreName] || ["Popular", "Classic", "Recent"];
+            container.innerHTML = "";
+            labels.forEach((label, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "filter" + (idx === 0 ? " active" : "");
+                btn.textContent = label;
+                container.appendChild(btn);
+            });
+            if (iconBtn) container.appendChild(iconBtn);
+            wireFilters();
+        }
+
+        /* =========================
+           GENRE CARD NAVIGATION
+        ========================= */
+
+        document.querySelectorAll(".genre-card").forEach(card => {
+            card.addEventListener("click", function (e) {
+                e.preventDefault();
+                const heading = this.querySelector("h2")?.textContent.trim() || "Fantasy";
+                currentGenre = heading;
+                currentLimit = 8;
+
+                const activeTitle = document.querySelector(".active-title");
+                if (activeTitle) {
+                    activeTitle.innerHTML = '<span class="active-dot"></span> ' + heading;
+                }
+
+                updateSubFilters(heading);
+                loadGenreBooks(heading, currentLimit);
+                document.querySelector(".active-genre")?.scrollIntoView({ behavior: "smooth" });
+            });
+        });
+
+        /* =========================
+           LOAD MORE BUTTON
+        ========================= */
+
+        const loadMoreButton = document.querySelector(".load-more");
+        if (loadMoreButton) {
+            loadMoreButton.addEventListener("click", function () {
+                currentLimit = Math.min(currentLimit + 4, 24);
+                loadGenreBooks(currentGenre, currentLimit);
+            });
+        }
+
+        wireExistingCards();
+        wireFilters();
+        loadGenreBooks(currentGenre, currentLimit);
+
+    </script>
+    <script src="/static/app.js?v=6"></script>
+
+
+</body>
+
+</html>

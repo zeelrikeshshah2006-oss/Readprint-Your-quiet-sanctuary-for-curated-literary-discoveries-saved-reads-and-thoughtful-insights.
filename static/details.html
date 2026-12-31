@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReadPrint - The Shadow of the Wind</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="/static/shared.css?v=6">
+
+    <style>
+        /* =========================
+           GENERAL
+        ========================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #fff8f5;
+            color: #221a15;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 1000;
+
+            background: rgba(255, 248, 245, 0.88);
+            backdrop-filter: blur(15px);
+
+            box-shadow: 0 1px 8px rgba(51, 42, 37, 0.04);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            height: 80px;
+            margin: auto;
+
+            padding: 0 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Logo */
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-name {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #8d4b00;
+        }
+
+
+        /* Navigation */
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #554336;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #221a15;
+        }
+
+        nav a.active {
+            color: #8d4b00;
+            font-weight: 700;
+        }
+
+
+        /* Header Right */
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .theme-button {
+            border: none;
+            background: transparent;
+            font-size: 20px;
+            cursor: pointer;
+
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .theme-button:hover {
+            background: #f5e5dd;
+        }
+
+        .divider {
+            width: 1px;
+            height: 24px;
+            background: #dbc2b0;
+        }
+
+        .profile {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #b15f00;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(51, 42, 37, 0.14);
+        }
+
+
+        /* =========================
+           MAIN
+        ========================== */
+
+        main {
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: auto;
+
+            padding: 64px 24px;
+
+            display: flex;
+            gap: 64px;
+            align-items: flex-start;
+        }
+
+
+        /* =========================
+           LEFT COLUMN
+        ========================== */
+
+        .left-column {
+            width: 33.333%;
+            flex-shrink: 0;
+
+            position: sticky;
+            top: 112px;
+        }
+
+        .book-cover {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+
+            overflow: hidden;
+
+            border-radius: 4px;
+
+            box-shadow:
+                0 12px 40px rgba(51, 42, 37, 0.15);
+
+            position: relative;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            transition: transform 0.7s ease;
+        }
+
+        .book-cover:hover img {
+            transform: scale(1.05);
+        }
+
+        .book-cover::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            pointer-events: none;
+        }
+
+
+        /* Buttons */
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            margin-top: 32px;
+        }
+
+        .action-button {
+            width: 100%;
+
+            padding: 16px 24px;
+
+            border: none;
+            border-radius: 50px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            transition: 0.3s;
+        }
+
+        .save-button {
+            background: #8d4b00;
+            color: white;
+
+            box-shadow:
+                0 4px 12px rgba(141, 75, 0, 0.2);
+        }
+
+        .save-button:hover {
+            background: #b15f00;
+        }
+
+        .read-button {
+            background: #f5e5dd;
+            color: #221a15;
+        }
+
+        .read-button:hover {
+            background: #efdfd7;
+        }
+
+
+        /* Metadata */
+
+        .metadata {
+            margin-top: 16px;
+
+            padding: 16px;
+
+            background: rgba(231, 215, 207, 0.3);
+
+            border-radius: 8px;
+        }
+
+        .metadata-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 8px 0;
+
+            border-bottom: 1px solid rgba(136, 115, 100, 0.2);
+        }
+
+        .metadata-row:last-child {
+            border-bottom: none;
+        }
+
+        .metadata-label {
+            font-size: 12px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+
+            color: #554336;
+        }
+
+        .metadata-value {
+            font-size: 16px;
+        }
+
+        .isbn {
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .rating-display {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: #f9d108;
+            letter-spacing: 2px;
+            font-size: 16px;
+        }
+
+        .rating-text {
+            font-size: 14px;
+            color: crimson;
+        }
+
+
+        /* =========================
+           RIGHT COLUMN
+        ========================== */
+
+        .right-column {
+            width: 66.666%;
+
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+
+
+        /* Genre Tags */
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+
+            border-radius: 50px;
+
+            background: rgba(224, 229, 204, 0.3);
+
+            color: #626753;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        /* Book Title */
+
+        .book-title {
+            font-family: "Playfair Display", serif;
+
+            font-size: 56px;
+            line-height: 1.1;
+
+            letter-spacing: -1px;
+
+            font-weight: 700;
+
+            margin-bottom: 16px;
+        }
+
+
+        /* Author */
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author img {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            filter: grayscale(100%);
+            opacity: 0.8;
+        }
+
+        .author-label {
+            font-size: 12px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+
+            color: #554336;
+        }
+
+        .author-name {
+            font-family: "Playfair Display", serif;
+
+            font-size: 24px;
+            font-weight: 600;
+
+            color: #221a15;
+        }
+
+
+        /* =========================
+           SYNOPSIS
+        ========================== */
+
+        .synopsis {
+            position: relative;
+
+            padding-left: 24px;
+        }
+
+        .synopsis::before {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 8px;
+            bottom: 8px;
+
+            width: 2px;
+
+            background: linear-gradient(to bottom,
+                    rgba(141, 75, 0, 0.4),
+                    transparent);
+        }
+
+        .synopsis p {
+            font-size: 18px;
+            line-height: 1.7;
+
+            color: #554336;
+
+            max-width: 720px;
+
+            margin-bottom: 16px;
+        }
+
+
+        /* =========================
+           AI INSIGHTS
+        ========================== */
+
+        .insights {
+            background: #f5e5dd;
+
+            border-radius: 12px;
+
+            padding: 32px;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .insights-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 24px;
+        }
+
+        .insights-title {
+            font-family: "Playfair Display", serif;
+
+            font-size: 32px;
+            font-weight: 600;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ai-badge {
+            font-size: 12px;
+            font-weight: 600;
+
+            color: #554336;
+
+            background: #fff8f5;
+
+            padding: 6px 12px;
+
+            border-radius: 50px;
+
+            border: 1px solid #dbc2b0;
+        }
+
+
+        /* Insight Cards */
+
+        .insight-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 24px;
+        }
+
+        .insight-card {
+            background: #fff8f5;
+
+            padding: 24px;
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 4px 20px rgba(51, 42, 37, 0.03);
+        }
+
+        .insight-card h3 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 24px;
+
+            margin-bottom: 16px;
+        }
+
+        .insight-card p {
+            font-size: 16px;
+
+            color: #554336;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           WHERE TO FIND
+        ========================== */
+
+        .acquisition {
+            padding-top: 32px;
+
+            border-top: 1px solid rgba(136, 115, 100, 0.2);
+        }
+
+        .acquisition h2 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 32px;
+
+            margin-bottom: 8px;
+        }
+
+        .acquisition-intro {
+            font-size: 16px;
+
+            color: #554336;
+
+            margin-bottom: 24px;
+        }
+
+        .store-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 16px;
+        }
+
+        .store-card {
+            background: #fbebe3;
+
+            padding: 24px;
+
+            border-radius: 12px;
+
+            min-height: 170px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            transition: 0.3s;
+        }
+
+        .store-card:hover {
+            background: #efdfd7;
+
+            transform: translateY(-3px);
+        }
+
+        .store-icon {
+            font-size: 28px;
+        }
+
+        .store-card h4 {
+            font-size: 14px;
+
+            margin-bottom: 4px;
+        }
+
+        .store-card p {
+            font-size: 14px;
+
+            color: #554336;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #fff1ea;
+
+            border-top: 1px solid rgba(136, 115, 100, 0.1);
+
+            padding: 64px 24px 32px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+
+            margin: auto;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 64px;
+        }
+
+        .newsletter {
+            max-width: 400px;
+        }
+
+        .newsletter h3 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 24px;
+
+            margin-bottom: 8px;
+        }
+
+        .newsletter p {
+            color: #554336;
+
+            margin-bottom: 16px;
+        }
+
+        .subscribe {
+            display: flex;
+            gap: 8px;
+        }
+
+        .subscribe input {
+            flex: 1;
+
+            padding: 10px 16px;
+
+            border: none;
+
+            border-bottom: 1px solid #221a15;
+
+            background: #e7d7cf;
+
+            outline: none;
+        }
+
+        .subscribe button {
+            padding: 10px 24px;
+
+            border: none;
+
+            background: #8d4b00;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: 600;
+        }
+
+        .subscribe button:hover {
+            background: #b15f00;
+        }
+
+
+        /* Footer Links */
+
+        .footer-links {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 64px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+
+            gap: 12px;
+        }
+
+        .footer-heading {
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            color: #554336;
+
+            margin-bottom: 4px;
+        }
+
+        .footer-column a {
+            font-size: 16px;
+
+            color: #554336;
+        }
+
+        .footer-column a:hover {
+            color: #8d4b00;
+        }
+
+        .copyright {
+            max-width: 1200px;
+
+            margin: 64px auto 0;
+
+            padding-top: 16px;
+
+            border-top: 1px solid rgba(136, 115, 100, 0.1);
+
+            text-align: center;
+
+            font-size: 12px;
+
+            color: rgba(85, 67, 54, 0.4);
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            nav {
+                gap: 16px;
+            }
+
+            .main-container {
+                flex-direction: column;
+            }
+
+            .left-column,
+            .right-column {
+                width: 100%;
+            }
+
+            .left-column {
+                position: relative;
+                top: auto;
+            }
+
+            .book-cover {
+                max-width: 450px;
+                margin: auto;
+            }
+
+            .store-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                flex-direction: column;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            header {
+                height: 70px;
+            }
+
+            .header-container {
+                height: 70px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            main {
+                padding-top: 70px;
+            }
+
+            .main-container {
+                padding: 40px 20px;
+                gap: 40px;
+            }
+
+            .book-title {
+                font-size: 40px;
+            }
+
+            .insights {
+                padding: 20px;
+            }
+
+            .insights-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .insights-title {
+                font-size: 26px;
+            }
+
+            .insight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-links {
+                width: 100%;
+            }
+
+            .subscribe {
+                flex-direction: column;
+            }
+
+            .subscribe button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- =========================
+     HEADER
+========================= -->
+
+    <header>
+
+        <div class="header-container">
+
+            <div class="logo-section">
+
+                <img class="logo rp-logo-img" src="/static/logo.svg" alt="ReadPrint Logo">
+
+                <span class="logo-name">
+                    ReadPrint
+                </span>
+
+            </div>
+
+
+            <nav>
+
+                <a href="/">Home</a>
+
+                <a href="/explore" class="active">
+                    Explore
+                </a>
+
+                <a href="/genre">
+                    Genres
+                </a>
+
+                <a href="/saved">
+                    Saved Books
+                </a>
+
+                <a href="/read">
+                    Read Books
+                </a>
+
+                <a href="/login">
+                    Login
+                </a>
+
+            </nav>
+
+
+            <div class="header-right">
+
+                <button class="theme-button" id="themeButton" aria-label="Toggle theme">
+                    <span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+                </button>
+
+                <div class="divider"></div>
+
+                <div class="profile rp-avatar-guest" aria-label="Sign in"></div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+     MAIN CONTENT
+========================= -->
+
+    <main>
+
+        <div class="main-container">
+
+
+            <!-- LEFT COLUMN -->
+
+            <section class="left-column">
+
+                <div class="book-cover">
+
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGqH4xhrDzxGQYJYcYjGUOuYyrnqiVDoL6_rBHIl93DbfP9FcFJPeCtw_dxbfjWHywHg0N97tBUoDfcN8vgbuf-YeYf2vvkhT_kGbf-ZfZzW5HaWt22MvSjW0UQ8iwHnD84llHbZIWtIU9GaeGne5xliIcTcm8-Y6luA4Q6CnRSudhuSHUJgWWmGGfeynGn-lLu9vUgekZYKQr6M19n4itNWNaWS0gJHEdu5ARrjZkUwfhMmIN5mA6Kg"
+                        alt="The Shadow of the Wind book cover">
+
+                </div>
+
+
+                <div class="actions">
+
+                    <button class="action-button save-button">
+                        🔖 Save to Sanctuary
+                    </button>
+
+                    <button class="action-button read-button">
+                        📖 Mark as Read
+                    </button>
+
+                </div>
+
+
+                <div class="metadata">
+
+                    <div class="metadata-row">
+
+                        <span class="metadata-label">
+                            Author
+                        </span>
+
+                        <span class="metadata-value" id="metaAuthor">
+                            Carlos Ruiz Zafón
+                        </span>
+
+                    </div>
+
+                    <div class="metadata-row">
+
+                        <span class="metadata-label">
+                            Published
+                        </span>
+
+                        <span class="metadata-value" id="metaPublished">
+                            2001
+                        </span>
+
+                    </div>
+
+
+                    <div class="metadata-row">
+
+                        <span class="metadata-label">
+                            Pages
+                        </span>
+
+                        <span class="metadata-value" id="metaPages">
+                            487 pages
+                        </span>
+
+                    </div>
+
+
+                    <div class="metadata-row">
+
+                        <span class="metadata-label">
+                            ISBN
+                        </span>
+
+                        <span class="metadata-value isbn" id="metaIsbn">
+                            9780143034902
+                        </span>
+
+                    </div>
+
+                    <div class="metadata-row">
+                        <span class="metadata-label">
+                            Rating
+                        </span>
+                        <span class="metadata-value rating display" id="bookRating">
+                            Loading...
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- RIGHT COLUMN -->
+
+            <section class="right-column">
+
+
+                <!-- BOOK INFORMATION -->
+
+                <div>
+
+                    <div class="tags">
+
+                        <span class="tag">
+                            Historical Fiction
+                        </span>
+
+                        <span class="tag">
+                            Mystery
+                        </span>
+
+                        <span class="tag">
+                            Gothic
+                        </span>
+
+                    </div>
+
+
+                    <h1 class="book-title">
+                        The Shadow<br>
+                        of the Wind
+                    </h1>
+
+
+                    <div class="author">
+
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuANhnZPthSLUL5MKy5s-TDqU8Su0J2EJHDTA2iyNM9Ghy4-jnRiXu1Rx7zFdxp66aFLvWp8xPkh7OKgEuI4N24_XB0f752gT_qD7NU8z-10OyZ_lDeGrj_oPZ8u3xX5pfpGVRLJZZ3T-STEd3OrEACTeL7nZS-ZgnN1AQAuXQoellFAN8XmEqEplh8qHN9_DsAGmuEDhgl9nJhf6oHAm-w-qr9MifUEX3n0wjIOdY6BDB6hjJI7gFpn6A"
+                            alt="Carlos Ruiz Zafón">
+
+                        <div>
+
+                            <div class="author-label">
+                                Written by
+                            </div>
+
+                            <div class="author-name">
+                                Carlos Ruiz Zafón
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SYNOPSIS -->
+
+                <div class="synopsis">
+
+                    <p>
+                        Hidden in the heart of the old city of Barcelona is the
+                        'Cemetery of Forgotten Books', a labyrinthine library of
+                        obscure and forgotten titles that have long gone out of print.
+                        To this library, a man brings his 10-year-old son Daniel one
+                        cold morning in 1945. Daniel is allowed to choose one book
+                        from the shelves and pulls out 'The Shadow of the Wind' by
+                        Julian Carax.
+                    </p>
+
+                    <p>
+                        But as he grows up, several people seem inordinately
+                        interested in his find. Then, one night, as he is wandering
+                        the old streets once more, Daniel is approached by a figure
+                        who reminds him of a character from his book, a character
+                        who turns out to be the devil.
+                    </p>
+
+                    <p>
+                        This man is tracking down every last copy of Carax's work
+                        in order to burn them. What begins as a case of literary
+                        curiosity turns into a race to find out the truth behind
+                        Julian Carax's life and death.
+                    </p>
+
+                </div>
+
+
+
+                <!-- AI INSIGHTS -->
+
+                <div class="insights">
+
+                    <div class="insights-header">
+
+                        <h2 class="insights-title">
+                            ✦ Curator's Insights
+                        </h2>
+
+                        <div class="rp-insights-tools">
+                            <span class="ai-badge">
+                                ● AI Insight
+                            </span>
+                            <button type="button" class="rp-regen-btn" id="regenInsightBtn">
+                                ↻ New Take
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-grid">
+
+
+                        <div class="insight-card">
+
+                            <h3>
+                                🔑 Plot Teaser
+                            </h3>
+
+                            <p>
+                                A coming-of-age mystery wrapped inside a gothic
+                                love letter to literature. When young Daniel Sempere
+                                adopts a forgotten book, he inadvertently paints a
+                                target on his own back. He must unravel the dark,
+                                violent history of its enigmatic author before a
+                                scarred, demonic figure destroys every last copy.
+                            </p>
+
+                        </div>
+
+
+                        <div class="insight-card">
+
+                            <h3>
+                                🧠 Why Read This?
+                            </h3>
+
+                            <p>
+                                Perfect for readers who view books as sacred objects.
+                                Zafón's prose is lush and atmospheric, heavily
+                                evoking the fog-drenched streets of post-civil war
+                                Barcelona. It blends historical realism with magical
+                                realism and offers a deeply satisfying narrative of
+                                stories within stories.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACQUISITION -->
+
+                <div class="acquisition">
+
+                    <h2>
+                        Procure a Copy
+                    </h2>
+
+                    <p class="acquisition-intro">
+                        Select your preferred avenue for acquisition, from digital
+                        archives to physical retailers.
+                    </p>
+
+
+                    <div class="store-grid">
+
+
+                        <a href="#" class="store-card">
+
+                            <div class="store-icon">
+                                🛍
+                            </div>
+
+                            <div>
+
+                                <h4>
+                                    Amazon
+                                </h4>
+
+                                <p>
+                                    Check current pricing & availability
+                                </p>
+
+                            </div>
+
+                        </a>
+
+
+                        <a href="#" class="store-card">
+
+                            <div class="store-icon">
+                                📚
+                            </div>
+
+                            <div>
+
+                                <h4>
+                                    Google Books
+                                </h4>
+
+                                <p>
+                                    Preview text & digital editions
+                                </p>
+
+                            </div>
+
+                        </a>
+
+
+                        <a href="#" class="store-card">
+
+                            <div class="store-icon">
+                                🏛
+                            </div>
+
+                            <div>
+
+                                <h4>
+                                    Open Library
+                                </h4>
+
+                                <p>
+                                    Borrow digital copy if available
+                                </p>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =========================
+     FOOTER
+========================= -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <div class="newsletter">
+
+                <h3>
+                    ReadPrint
+                </h3>
+
+                <p>
+                    Your quiet sanctuary for curated literary discoveries, saved reads, and thoughtful insights.
+                </p>
+
+
+            </div>
+
+
+            <div class="footer-links">
+
+
+                <div class="footer-column">
+
+                    <span class="footer-heading">
+                        Library
+                    </span>
+
+                    <a href="/">
+                        Home
+                    </a>
+
+                    <a href="/explore">
+                        Explore
+                    </a>
+
+                    <a href="/genre">
+                        Genres
+                    </a>
+
+                    <a href="/saved">
+                        Saved Books
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+            © 2024 ReadPrint Literary Sanctuary. All rights reserved.
+        </div>
+
+    </footer>
+
+
+    <style>
+        body.dark-mode {
+            background: #1b1512;
+            color: #f3eae4;
+        }
+
+        body.dark-mode header,
+        body.dark-mode footer {
+            background: #241c18;
+            border-color: #3a2e28;
+        }
+
+        body.dark-mode .metadata,
+        body.dark-mode .insight-card,
+        body.dark-mode .store-card {
+            background: #28201b;
+            border-color: #3a2e28;
+            color: #f3eae4;
+        }
+    </style>
+
+    <script>
+        (function () {
+            let activeBook = null;
+
+            function getSavedBooks() {
+                return JSON.parse(localStorage.getItem("readprintSavedBooks")) || [];
+            }
+
+            function getReadBooks() {
+                return JSON.parse(localStorage.getItem("readprintReadBooks")) || [];
+            }
+
+            function normalizeReadList(raw) {
+                return (raw || []).map(item => typeof item === "string" ? { title: item } : item);
+            }
+
+            function updateActionButtons() {
+                if (!activeBook) return;
+                const saveBtn = document.querySelector(".save-button");
+                const readBtn = document.querySelector(".read-button");
+                const isSaved = getSavedBooks().some(b => (b.title || b) === activeBook.title);
+                const isRead = normalizeReadList(getReadBooks()).some(b => (b.title || "").toLowerCase() === (activeBook.title || "").toLowerCase());
+                if (saveBtn) saveBtn.textContent = isSaved ? "✓ Saved to Sanctuary" : "🔖 Save to Sanctuary";
+                if (readBtn) readBtn.textContent = isRead ? "✓ Already Read" : "📖 Mark as Read";
+            }
+
+            let lastInsightKey = "";
+            let lastAngle = "";
+
+            async function loadBookInsights(book, forceRefresh = false) {
+                const key = (book.title || "") + "::" + (book.author || "");
+                if (!book.title || (!forceRefresh && key === lastInsightKey)) return;
+                lastInsightKey = key;
+
+                const angleStoreKey = "rp_angle_" + key.toLowerCase();
+                const previousAngle = lastAngle || sessionStorage.getItem(angleStoreKey) || "";
+
+                const badge = document.querySelector(".ai-badge");
+                const cards = document.querySelectorAll(".insight-card p");
+                if (badge) badge.textContent = "● Thinking...";
+
+                try {
+                    const rawPages = parseInt(book.pageCount || book.pages, 10);
+                    const res = await fetch("/api/insights", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            title: book.title,
+                            author: book.author || "Unknown Author",
+                            description: book.description || "",
+                            categories: book.categories || (book.genre ? [book.genre] : []),
+                            page_count: Number.isFinite(rawPages) && rawPages > 0 ? rawPages : null,
+                            published_date: String(book.publishedDate || book.year || ""),
+                            previous_angle: previousAngle || null
+                        })
+                    });
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    if (cards[0] && data.teaser) cards[0].textContent = data.teaser;
+                    if (cards[1] && data.why_read) cards[1].textContent = data.why_read;
+                    if (data.angle) {
+                        lastAngle = data.angle;
+                        sessionStorage.setItem(angleStoreKey, data.angle);
+                    }
+                    if (badge) {
+                        const lens = data.angle_label ? (" · " + data.angle_label) : "";
+                        badge.textContent = (data.ai_generated ? "● AI-Generated" : "● AI Curator") + lens;
+                    }
+                } catch (err) {
+                    console.warn("Could not load insights:", err);
+                    if (badge) badge.textContent = "● AI Curator";
+                }
+            }
+
+            const regenBtn = document.getElementById("regenInsightBtn");
+            if (regenBtn) {
+                regenBtn.addEventListener("click", () => {
+                    if (activeBook) loadBookInsights(activeBook, true);
+                });
+            }
+
+            function renderStoreCards(book) {
+                const grid = document.querySelector(".store-grid");
+                if (!grid) return;
+                const query = encodeURIComponent(((book.title || "") + " " + (book.author || "")).trim());
+                const prices = book.prices || {};
+                const stores = [
+                    {
+                        icon: "🛍",
+                        name: "Amazon",
+                        desc: prices.amazon?.price ? ("Price: " + prices.amazon.price) : "Check current pricing & availability",
+                        link: prices.amazon?.link || ("https://www.amazon.in/s?k=" + query + "&i=stripbooks")
+                    },
+                    {
+                        icon: "📱",
+                        name: "Kindle",
+                        desc: prices.kindle?.price ? ("Kindle: " + prices.kindle.price) : "Check Kindle edition price",
+                        link: prices.kindle?.link || ("https://www.amazon.in/s?k=" + query + "&i=digital-text")
+                    },
+                    {
+                        icon: "📚",
+                        name: "Google Books",
+                        desc: prices.google_play?.price ? ("Google Play: " + prices.google_play.price) : "Preview text & digital editions",
+                        link: prices.google_play?.link || ("https://books.google.com/books?q=" + query)
+                    },
+                    {
+                        icon: "🏛",
+                        name: "Open Library",
+                        desc: prices.open_library?.price ? ("Open Library: " + prices.open_library.price) : "Borrow digital copy if available",
+                        link: prices.open_library?.link || ("https://openlibrary.org/search?q=" + query)
+                    },
+                    {
+                        icon: "🎧",
+                        name: "Audible",
+                        desc: prices.audible?.price ? ("Audiobook: " + prices.audible.price) : "Check audiobook availability",
+                        link: prices.audible?.link || ("https://www.audible.in/search?keywords=" + query)
+                    }
+                ];
+
+                grid.innerHTML = "";
+                stores.forEach(s => {
+                    const a = document.createElement("a");
+                    a.href = s.link;
+                    a.target = "_blank";
+                    a.rel = "noopener noreferrer";
+                    a.className = "store-card";
+
+                    const iconDiv = document.createElement("div");
+                    iconDiv.className = "store-icon";
+                    iconDiv.textContent = s.icon;
+
+                    const textDiv = document.createElement("div");
+                    const h4 = document.createElement("h4");
+                    h4.textContent = s.name;
+                    const p = document.createElement("p");
+                    p.textContent = s.desc;
+                    textDiv.appendChild(h4);
+                    textDiv.appendChild(p);
+
+                    a.appendChild(iconDiv);
+                    a.appendChild(textDiv);
+                    grid.appendChild(a);
+                });
+            }
+
+            function renderBook(book) {
+                activeBook = book;
+
+                const coverImg = document.querySelector(".left-column .book-cover img");
+                if (coverImg) {
+                    coverImg.onerror = function () {
+                        this.onerror = null;
+                        this.src = "/static/cover-placeholder.svg";
+                    };
+                    coverImg.src = book.cover
+                        ? book.cover.replace(/^http:\/\//i, "https://")
+                        : "/static/cover-placeholder.svg";
+                    coverImg.alt = (book.title || "Book") + " book cover";
+                }
+
+                const authorImg = document.querySelector(".author img");
+                if (authorImg) {
+                    authorImg.onerror = function () {
+                        this.style.display = "none";
+                    };
+                }
+
+                const titleEl = document.querySelector(".book-title");
+                if (titleEl && book.title) titleEl.textContent = book.title;
+
+                const authorEl = document.querySelector(".author-name");
+                if (authorEl && book.author) authorEl.textContent = book.author;
+
+                const tagsEl = document.querySelector(".tags");
+                const categories = book.categories && book.categories.length
+                    ? book.categories
+                    : (book.genre ? [book.genre] : []);
+                if (tagsEl && categories.length) {
+                    tagsEl.innerHTML = "";
+                    categories.slice(0, 3).forEach(cat => {
+                        const span = document.createElement("span");
+                        span.className = "tag";
+                        span.textContent = cat;
+                        tagsEl.appendChild(span);
+                    });
+                }
+
+                const synopsisEl = document.querySelector(".synopsis");
+                if (synopsisEl && book.description) {
+                    synopsisEl.innerHTML = "";
+                    const p = document.createElement("p");
+                    p.textContent = book.description;
+                    synopsisEl.appendChild(p);
+                }
+
+                const metaAuthor = document.getElementById("metaAuthor");
+                if (metaAuthor) {
+                    metaAuthor.textContent = book.author || "Unknown Author";
+                }
+                const metaPublished = document.getElementById("metaPublished");
+                if (metaPublished) {
+                    metaPublished.textContent = book.publishedDate
+                        ? String(book.publishedDate)
+                        : (book.year && book.year !== "—" ? book.year : "Not listed");
+                }
+                const metaPages = document.getElementById("metaPages");
+                if (metaPages) {
+                    metaPages.textContent = book.pageCount
+                        ? String(book.pageCount).replace(/\s*pages?/i, "") + " pages"
+                        : (book.pages && book.pages !== "—" ? String(book.pages).replace(/\s*pages?/i, "") + " pages" : "Not listed");
+                }
+                const metaIsbn = document.getElementById("metaIsbn");
+                if (metaIsbn) {
+                    metaIsbn.textContent = book.isbn || "Not listed";
+                }
+
+                renderBookRating(book.averageRating ?? book.rating, book.ratingsCount, book);
+
+                renderStoreCards(book);
+                loadBookInsights(book);
+
+                document.title = (book.title || "Book Details") + " - ReadPrint";
+                updateActionButtons();
+            }
+
+            let lastRatingKey = "";
+
+            function renderStarHTML(avg, count) {
+                const num = Number(avg);
+                const fullStars = Math.max(0, Math.min(5, Math.round(num)));
+                const stars = "★".repeat(fullStars) + "☆".repeat(5 - fullStars);
+                const countText = count ? ` <span class="rating-count">(${Number(count).toLocaleString()})</span>` : "";
+                return `<span class="stars" style="color:#d4821f;" aria-label="${num.toFixed(1)} out of 5 stars">${stars}</span> <span class="rating-score"><strong>${num.toFixed(1)}</strong>/5</span>${countText}`;
+            }
+
+            async function renderBookRating(avg, count, book) {
+                const ratingEl = document.getElementById("bookRating");
+                if (!ratingEl) return;
+
+                if (avg !== null && avg !== undefined && avg !== "" && avg !== "N/A" && Number.isFinite(Number(avg))) {
+                    ratingEl.innerHTML = renderStarHTML(avg, count);
+                    return;
+                }
+
+                const title = (book && book.title) || document.querySelector(".book-title")?.textContent.trim() || "";
+                const author = (book && book.author) || document.querySelector(".author-name")?.textContent.trim() || "";
+                if (!title) {
+                    ratingEl.textContent = "Not rated yet";
+                    return;
+                }
+
+                const rKey = title.toLowerCase() + "::" + author.toLowerCase();
+                if (rKey === lastRatingKey) return;
+                lastRatingKey = rKey;
+                ratingEl.textContent = "Loading...";
+
+                try {
+                    const params = new URLSearchParams({ title, author });
+                    const res = await fetch("/api/rating?" + params.toString());
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    const data = await res.json();
+                    if (data.averageRating !== null && data.averageRating !== undefined) {
+                        ratingEl.innerHTML = renderStarHTML(data.averageRating, data.ratingsCount);
+                        if (activeBook && activeBook.title === title) {
+                            activeBook.averageRating = data.averageRating;
+                            activeBook.ratingsCount = data.ratingsCount;
+                        }
+                        return;
+                    }
+                    ratingEl.textContent = "Not rated yet";
+                } catch (err) {
+                    console.warn("Could not fetch rating:", err);
+                    ratingEl.textContent = "Not rated yet";
+                }
+            }
+
+            function apiToBook(b) {
+                return {
+                    id: b.id || "",
+                    title: b.title || "Untitled",
+                    author: (b.authors && b.authors[0]) || "Unknown Author",
+                    genre: (b.categories && b.categories[0]) || "",
+                    categories: b.categories || [],
+                    description: b.description || "",
+                    cover: (b.thumbnail || "").replace(/^http:\/\//i, "https://"),
+                    publishedDate: b.publishedDate || "",
+                    pageCount: b.pageCount || "",
+                    isbn: b.isbn || "",
+                    averageRating: b.averageRating ?? null,
+                    ratingsCount: b.ratingsCount ?? null,
+                    prices: b.prices || {}
+                };
+            }
+
+            async function loadBookFromQuery() {
+                const params = new URLSearchParams(window.location.search);
+                const id = params.get("id");
+                const title = params.get("title");
+
+                // Render immediately from sessionStorage if it matches
+                const cached = JSON.parse(sessionStorage.getItem("readprintSelectedBook") || "null");
+                if (cached && ((id && cached.id === id) || (title && cached.title === title))) {
+                    renderBook(cached);
+                }
+
+                try {
+                    if (id) {
+                        const res = await fetch("/api/book/" + encodeURIComponent(id));
+                        if (res.ok) {
+                            renderBook(apiToBook(await res.json()));
+                            return;
+                        }
+                    }
+                    if (title) {
+                        const res = await fetch("/api/search?q=" + encodeURIComponent(title) + "&max_results=1");
+                        if (res.ok) {
+                            const data = await res.json();
+                            const first = (data.books || [])[0];
+                            if (first) {
+                                renderBook(apiToBook(first));
+                                if (first.id) {
+                                    const fullRes = await fetch("/api/book/" + encodeURIComponent(first.id));
+                                    if (fullRes.ok) renderBook(apiToBook(await fullRes.json()));
+                                }
+                            }
+                        }
+                    }
+                } catch (err) {
+                    console.warn("Could not fetch full book details:", err);
+                }
+            }
+
+            const saveBtn = document.querySelector(".save-button");
+            if (saveBtn) {
+                saveBtn.addEventListener("click", function () {
+                    const book = activeBook || {
+                        title: document.querySelector(".book-title")?.textContent.trim() || "Unknown Book",
+                        author: document.querySelector(".author-name")?.textContent.trim() || "",
+                        cover: document.querySelector(".left-column .book-cover img")?.src || ""
+                    };
+                    let saved = getSavedBooks();
+                    const exists = saved.some(b => (b.title || b) === book.title);
+                    if (exists) {
+                        saved = saved.filter(b => (b.title || b) !== book.title);
+                    } else {
+                        saved.push(book);
+                    }
+                    localStorage.setItem("readprintSavedBooks", JSON.stringify(saved));
+                    activeBook = book;
+                    updateActionButtons();
+                });
+            }
+
+            const readBtn = document.querySelector(".read-button");
+            if (readBtn) {
+                readBtn.addEventListener("click", function () {
+                    const book = activeBook || {
+                        title: document.querySelector(".book-title")?.textContent.trim() || "",
+                        author: document.querySelector(".author-name")?.textContent.trim() || "",
+                        cover: document.querySelector(".left-column .book-cover img")?.src || "",
+                        pageCount: document.querySelectorAll(".metadata-value")[1]?.textContent.replace(/\s*pages?/i, "").trim() || ""
+                    };
+                    if (!book.title) return;
+                    let read = normalizeReadList(getReadBooks());
+                    const exists = read.some(b => (b.title || "").toLowerCase() === book.title.toLowerCase());
+                    if (exists) {
+                        read = read.filter(b => (b.title || "").toLowerCase() !== book.title.toLowerCase());
+                    } else {
+                        read.unshift(book);
+                    }
+                    localStorage.setItem("readprintReadBooks", JSON.stringify(read));
+                    activeBook = book;
+                    updateActionButtons();
+                });
+            }
+
+            loadBookFromQuery();
+
+            // Also fetch rating for the default hardcoded book when no query params are present
+            const paramsCheck = new URLSearchParams(window.location.search);
+            if (!paramsCheck.get("id") && !paramsCheck.get("title")) {
+                renderBookRating(null, null, {
+                    title: document.querySelector(".book-title")?.textContent.trim() || "The Shadow of the Wind",
+                    author: document.querySelector(".author-name")?.textContent.trim() || "Carlos Ruiz Zafón"
+                });
+            }
+        })();
+    </script>
+    <script src="/static/app.js?v=6"></script>
+</body>
+
+</html>

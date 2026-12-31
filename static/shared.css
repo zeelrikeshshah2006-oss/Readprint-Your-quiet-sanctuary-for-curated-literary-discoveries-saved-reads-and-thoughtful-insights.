@@ -1,0 +1,777 @@
+/* ReadPrint shared styles: logo, universal dark mode, account modal, toasts */
+
+.rp-logo-img {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 9px !important;
+    object-fit: contain !important;
+    display: block;
+    flex-shrink: 0;
+}
+
+.rp-logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* Interactive profile avatar */
+.profile,
+.profile-img,
+.profile-image {
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: none;
+    user-select: none;
+}
+
+.profile:hover,
+.profile-img:hover,
+.profile-image:hover {
+    transform: translateY(-1px) scale(1.04);
+    box-shadow: 0 0 0 3px rgba(177, 95, 0, 0.25) !important;
+}
+
+/* Unknown guest avatar when signed out vs initial when signed in */
+.rp-avatar-guest {
+    background: #8a7b70 !important;
+    color: #fff8f2 !important;
+}
+
+body.dark-mode .rp-avatar-guest,
+body.dark .rp-avatar-guest {
+    background: #4e4239 !important;
+    color: #e6d8cc !important;
+}
+
+.rp-avatar-user {
+    background: #b15f00 !important;
+    color: #ffffff !important;
+}
+
+/* Universal dark mode overrides for pages without full dark CSS */
+body.dark-mode,
+body.dark {
+    background-color: #181310 !important;
+    color: #f3eae2 !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.dark-mode header,
+body.dark-mode .header,
+body.dark-mode .navbar {
+    background: rgba(24, 19, 16, 0.92) !important;
+    border-bottom-color: #3a2e26 !important;
+    color: #f3eae2 !important;
+}
+
+body.dark-mode footer {
+    background: #14100d !important;
+    border-top-color: #3a2e26 !important;
+    color: #d6c8bc !important;
+}
+
+body.dark-mode main,
+body.dark-mode section,
+body.dark-mode .hero,
+body.dark-mode .collection,
+body.dark-mode .active-genre,
+body.dark-mode .empty-state {
+    background-color: transparent !important;
+    color: #f3eae2 !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode .logo-text,
+body.dark-mode .logo-name,
+body.dark-mode .brand-name,
+body.dark-mode .book-title,
+body.dark-mode .author-name,
+body.dark-mode .metadata-value,
+body.dark-mode .insights-title {
+    color: #f7efe8 !important;
+}
+
+body.dark-mode p,
+body.dark-mode .book-author,
+body.dark-mode .author-label,
+body.dark-mode .metadata-label,
+body.dark-mode .section-subtitle,
+body.dark-mode .hero-description,
+body.dark-mode .copyright,
+body.dark-mode footer a {
+    color: #c8b8aa !important;
+}
+
+body.dark-mode nav a {
+    color: #d8cabf !important;
+}
+
+body.dark-mode nav a.active,
+body.dark-mode nav a:hover {
+    color: #f4b972 !important;
+}
+
+body.dark-mode .book-card,
+body.dark-mode .metadata,
+body.dark-mode .insights,
+body.dark-mode .insight-card,
+body.dark-mode .store-card,
+body.dark-mode .quote-card,
+body.dark-mode .shelf,
+body.dark-mode .toggle-group,
+body.dark-mode .view-toggle {
+    background: #241c17 !important;
+    border-color: #3c3028 !important;
+    color: #f3eae2 !important;
+}
+
+body.dark-mode .filter,
+body.dark-mode .filter-icon,
+body.dark-mode .tag,
+body.dark-mode .theme-button,
+body.dark-mode .action-button.read-button,
+body.dark-mode .load-more {
+    background: #2c231d !important;
+    color: #f3eae2 !important;
+    border-color: #4a3b31 !important;
+}
+
+body.dark-mode .filter.active {
+    background: #b15f00 !important;
+    color: #fff !important;
+    border-color: #b15f00 !important;
+}
+
+body.dark-mode footer input[type="email"],
+body.dark-mode .newsletter input,
+body.dark-mode .subscribe input,
+body.dark-mode .subscribe-box input {
+    background: #241c17 !important;
+    color: #f3eae2 !important;
+    border-color: #4a3b31 !important;
+}
+
+body.dark-mode .empty-illustration svg {
+    color: #c8b8aa !important;
+}
+
+/* Account Modal */
+.rp-auth-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 14, 10, 0.58);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+}
+
+.rp-auth-backdrop.open {
+    display: flex;
+}
+
+.rp-auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: #fff8f2;
+    color: #2b211a;
+    border-radius: 18px;
+    padding: 26px 24px 22px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+    border: 1px solid #ead8c7;
+    position: relative;
+    font-family: "Inter", sans-serif;
+}
+
+body.dark-mode .rp-auth-card,
+body.dark .rp-auth-card {
+    background: #231b16;
+    color: #f4ebe3;
+    border-color: #42342b;
+}
+
+.rp-auth-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(120, 90, 68, 0.14);
+    color: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.rp-auth-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.rp-auth-header img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+}
+
+.rp-auth-header h3 {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px;
+    color: inherit;
+}
+
+.rp-auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: rgba(177, 95, 0, 0.08);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.rp-auth-tab {
+    border: none;
+    background: transparent;
+    color: inherit;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.rp-auth-tab.active {
+    background: #b15f00;
+    color: #ffffff;
+}
+
+.rp-auth-field {
+    margin-bottom: 12px;
+}
+
+.rp-auth-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    opacity: 0.85;
+}
+
+.rp-auth-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #d7c0ab;
+    background: #ffffff;
+    color: #2b211a;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+body.dark-mode .rp-auth-field input,
+body.dark .rp-auth-field input {
+    background: #1a1410;
+    color: #f4ebe3;
+    border-color: #4a3b31;
+}
+
+.rp-auth-field input:focus {
+    border-color: #b15f00;
+}
+
+.rp-auth-submit {
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #b15f00;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.rp-auth-submit:hover {
+    background: #964f00;
+}
+
+.rp-auth-submit.secondary {
+    background: transparent;
+    color: inherit;
+    border: 1px solid #c9b09a;
+    margin-top: 8px;
+}
+
+.rp-auth-msg {
+    margin-top: 10px;
+    font-size: 13px;
+    min-height: 18px;
+    color: #c62828;
+}
+
+.rp-auth-msg.ok {
+    color: #2e7d32;
+}
+
+body.dark-mode .rp-auth-msg.ok,
+body.dark .rp-auth-msg.ok {
+    color: #7ee087;
+}
+
+.rp-account-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(177, 95, 0, 0.08);
+    margin-bottom: 14px;
+}
+
+.rp-account-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #b15f00;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.rp-account-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.rp-stat-box {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(177, 95, 0, 0.18);
+    text-align: center;
+}
+
+.rp-stat-box strong {
+    display: block;
+    font-size: 20px;
+    color: #b15f00;
+}
+
+.rp-stat-box span {
+    font-size: 12px;
+    opacity: 0.78;
+}
+
+/* Unified theme toggle button across all 5 pages */
+#themeButton,
+.theme-btn,
+.theme-button {
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    background: transparent !important;
+    color: #4d3c31 !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease !important;
+    flex-shrink: 0 !important;
+}
+
+#themeButton:hover,
+.theme-btn:hover,
+.theme-button:hover {
+    background: rgba(177, 95, 0, 0.12) !important;
+    color: #b15f00 !important;
+}
+
+body.dark-mode #themeButton,
+body.dark-mode .theme-btn,
+body.dark-mode .theme-button,
+body.dark #themeButton,
+body.dark .theme-btn,
+body.dark .theme-button {
+    color: #f4c67e !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+body.dark-mode #themeButton:hover,
+body.dark-mode .theme-btn:hover,
+body.dark-mode .theme-button:hover,
+body.dark #themeButton:hover,
+body.dark .theme-btn:hover,
+body.dark .theme-button:hover {
+    background: rgba(244, 198, 126, 0.16) !important;
+}
+
+#themeButton .material-symbols-outlined,
+.theme-btn .material-symbols-outlined,
+.theme-button .material-symbols-outlined {
+    font-size: 22px !important;
+    line-height: 1 !important;
+}
+
+/* Page count pill shown across cards */
+.rp-pages-pill {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #7c6756;
+    font-weight: 500;
+}
+
+body.dark-mode .rp-pages-pill,
+body.dark .rp-pages-pill {
+    color: #c8b8aa;
+}
+
+/* Regenerate insight button */
+.rp-insights-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rp-regen-btn {
+    border: 1px solid rgba(177, 95, 0, 0.3);
+    background: rgba(177, 95, 0, 0.08);
+    color: #9e5200;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.rp-regen-btn:hover {
+    background: rgba(177, 95, 0, 0.16);
+    transform: translateY(-1px);
+}
+
+body.dark-mode .rp-regen-btn {
+    color: #f4b972;
+    border-color: rgba(244, 185, 114, 0.35);
+    background: rgba(244, 185, 114, 0.1);
+}
+
+/* Two-column Saved + Already Read library layout */
+.rp-library-grid {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 24px 72px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: start;
+}
+
+@media (max-width: 860px) {
+    .rp-library-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rp-library-col {
+    background: rgba(255, 248, 242, 0.85);
+    border: 1px solid #ead8c7;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(51, 42, 37, 0.05);
+}
+
+body.dark-mode .rp-library-col {
+    background: #221a15 !important;
+    border-color: #3a2e26 !important;
+}
+
+.rp-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(177, 95, 0, 0.16);
+}
+
+.rp-col-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px;
+    margin: 0;
+    color: #2b211a;
+}
+
+body.dark-mode .rp-col-title {
+    color: #f7efe8 !important;
+}
+
+.rp-col-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: rgba(177, 95, 0, 0.14);
+    color: #9e5200;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+body.dark-mode .rp-col-count {
+    background: rgba(244, 185, 114, 0.18);
+    color: #f4b972;
+}
+
+.rp-col-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rp-col-card {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #f0e1d4;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.rp-col-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(51, 42, 37, 0.1);
+    border-color: #d8b28e;
+}
+
+body.dark-mode .rp-col-card {
+    background: #2b221c !important;
+    border-color: #42342b !important;
+}
+
+.rp-col-cover {
+    width: 78px;
+    height: 116px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f0e1d4;
+    flex-shrink: 0;
+    display: block;
+}
+
+.rp-col-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.rp-col-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+}
+
+.rp-col-book-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #2b211a;
+    margin: 0 0 3px;
+    line-height: 1.3;
+    word-break: break-word;
+    text-decoration: none;
+    display: block;
+}
+
+.rp-col-book-title:hover {
+    color: #b15f00;
+}
+
+body.dark-mode .rp-col-book-title {
+    color: #f7efe8 !important;
+}
+
+.rp-col-book-author {
+    font-size: 13px;
+    color: #6d5a4c;
+    margin: 0 0 6px;
+}
+
+body.dark-mode .rp-col-book-author {
+    color: #cbbab0 !important;
+}
+
+.rp-col-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: #8a705b;
+    margin-bottom: 8px;
+}
+
+body.dark-mode .rp-col-meta {
+    color: #c2b0a2 !important;
+}
+
+.rp-col-meta span {
+    background: rgba(177, 95, 0, 0.09);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.rp-col-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.rp-col-btn {
+    border: 1px solid #d9c2ae;
+    background: transparent;
+    color: #4f3d30;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.rp-col-btn:hover {
+    border-color: #b15f00;
+    color: #b15f00;
+}
+
+.rp-col-btn.primary {
+    background: #b15f00;
+    border-color: #b15f00;
+    color: #ffffff;
+}
+
+.rp-col-btn.primary:hover {
+    background: #964f00;
+}
+
+body.dark-mode .rp-col-btn {
+    border-color: #544236;
+    color: #e6d8cc;
+}
+
+body.dark-mode .rp-col-btn.primary {
+    background: #c87414;
+    border-color: #c87414;
+    color: #ffffff;
+}
+
+.rp-col-empty {
+    text-align: center;
+    padding: 36px 18px;
+    border: 1.5px dashed rgba(177, 95, 0, 0.25);
+    border-radius: 14px;
+    color: #7c6756;
+    font-size: 14px;
+}
+
+.rp-col-empty a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #b15f00;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+body.dark-mode .rp-col-empty {
+    color: #c8b8aa;
+    border-color: rgba(244, 185, 114, 0.28);
+}
+
+/* Global Toast Notifications for Saved Books & Read Books */
+.rp-toast-stack {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 340px;
+    pointer-events: none;
+}
+
+.rp-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #2b211a;
+    color: #fff8f2;
+    border: 1px solid #533e30;
+    border-left: 4px solid #d4821f;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    animation: rpToastIn 0.22s ease-out;
+}
+
+.rp-toast.rp-toast-hide {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.rp-toast a {
+    color: #f4c67e;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.rp-toast a:hover {
+    text-decoration: underline;
+}
+
+@keyframes rpToastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

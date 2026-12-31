@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReadPrint - A Sanctuary for Readers</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="/static/shared.css?v=6">
+
+    <style>
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #fff8f5;
+            color: #221a15;
+            line-height: 1.6;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* =========================
+           COLORS
+        ========================= */
+
+        :root {
+            --primary: #8d4b00;
+            --primary-light: #b15f00;
+
+            --background: #fff8f5;
+            --surface: #fff8f5;
+            --surface-light: #f8f3ea;
+            --surface-container: #fbebe3;
+            --surface-dark: #e7d7cf;
+
+            --text: #221a15;
+            --text-secondary: #554336;
+
+            --border: #dbc2b0;
+
+            --secondary: #e0e5cc;
+
+            --shadow: rgba(51, 42, 37, 0.10);
+        }
+
+        /* =========================
+           DARK MODE
+        ========================= */
+
+        body.dark-mode {
+            --background: #171310;
+            --surface: #171310;
+            --surface-light: #211b17;
+            --surface-container: #2b231f;
+            --surface-dark: #382e29;
+
+            --text: #f6ebdd;
+            --text-secondary: #d4c4b5;
+
+            --border: #665a4e;
+
+            --secondary: #444937;
+
+            --shadow: rgba(0, 0, 0, 0.35);
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+
+            z-index: 1000;
+
+            background: rgba(255, 248, 245, 0.88);
+            backdrop-filter: blur(15px);
+
+            box-shadow: 0 1px 8px rgba(51, 42, 37, 0.05);
+
+            transition: background 0.4s;
+        }
+
+        body.dark-mode header {
+            background: rgba(23, 19, 16, 0.90);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            height: 100%;
+            margin: auto;
+
+            padding: 0 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            height: 34px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links .active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* =========================
+           HEADER RIGHT
+        ========================= */
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-button {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 50%;
+
+            background: transparent;
+            color: var(--text-secondary);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transition: 0.3s;
+        }
+
+        .theme-button:hover {
+            background: var(--surface-container);
+            color: var(--primary);
+        }
+
+        .divider {
+            width: 1px;
+            height: 25px;
+            background: var(--border);
+        }
+
+        .profile {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+            background: #b15f00;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 2px 8px rgba(51, 42, 37, 0.14);
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        main {
+            padding-top: 80px;
+            background: var(--background);
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+            position: relative;
+
+            max-width: 1200px;
+            margin: auto;
+
+            padding: 80px 24px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 64px;
+
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 650px;
+            height: 650px;
+
+            right: -200px;
+            top: -150px;
+
+            background: var(--surface-container);
+
+            border-radius: 50%;
+
+            filter: blur(100px);
+
+            opacity: 0.5;
+
+            z-index: 0;
+        }
+
+        .hero-content {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+
+            font-size: 12px;
+            font-weight: 600;
+
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 56px;
+            line-height: 1.1;
+
+            font-weight: 700;
+
+            color: var(--text);
+
+            margin-bottom: 24px;
+        }
+
+        .hero-description {
+            max-width: 580px;
+
+            font-size: 18px;
+
+            color: var(--text-secondary);
+
+            line-height: 1.7;
+
+            margin-bottom: 32px;
+        }
+
+        /* =========================
+           HERO BUTTON
+        ========================= */
+
+        .hero-button {
+            display: inline-block;
+
+            padding: 15px 30px;
+
+            background: var(--primary);
+            color: white;
+
+            border-radius: 5px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.3s;
+
+            box-shadow: 0 4px 14px rgba(141, 75, 0, 0.2);
+        }
+
+        .hero-button:hover {
+            background: var(--primary-light);
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 7px 20px rgba(141, 75, 0, 0.3);
+        }
+
+        /* =========================
+           STATS
+        ========================= */
+
+        .stats {
+            display: flex;
+            gap: 40px;
+
+            margin-top: 40px;
+            padding-top: 20px;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-number {
+            display: block;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 24px;
+            font-weight: 600;
+
+            color: var(--text);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* =========================
+           HERO IMAGE
+        ========================= */
+
+        .hero-image-container {
+            flex: 1;
+
+            position: relative;
+
+            aspect-ratio: 1 / 1;
+
+            z-index: 1;
+        }
+
+        .hero-image-container::before {
+            content: "";
+
+            position: absolute;
+
+            right: -16px;
+            bottom: -16px;
+
+            width: 100%;
+            height: 100%;
+
+            background: var(--secondary);
+
+            border-radius: 5px;
+
+            z-index: -1;
+
+            transition: 0.5s;
+        }
+
+        .hero-image-container:hover::before {
+            right: -24px;
+            bottom: -24px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 5px;
+
+            box-shadow: 0 12px 40px var(--shadow);
+
+            transition: transform 1s;
+        }
+
+        .hero-image-container:hover .hero-image {
+            transform: scale(1.03);
+        }
+
+        /* =========================
+           QUOTE CARD
+        ========================= */
+
+        .quote-card {
+            position: absolute;
+
+            left: -30px;
+            bottom: -30px;
+
+            max-width: 210px;
+
+            padding: 24px;
+
+            background: var(--surface);
+
+            box-shadow: 0 10px 30px var(--shadow);
+
+            border-radius: 5px;
+        }
+
+        .quote-icon {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .quote-card p {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        /* =========================
+           FEATURED SECTION
+        ========================= */
+
+        .featured {
+            width: 100%;
+
+            background: var(--surface-light);
+
+            padding: 80px 24px;
+
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+
+            gap: 30px;
+
+            padding-bottom: 20px;
+
+            border-bottom: 1px solid var(--border);
+
+            margin-bottom: 50px;
+        }
+
+        .section-label {
+            display: block;
+
+            color: var(--primary);
+
+            font-size: 12px;
+            font-weight: 600;
+
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+
+            margin-bottom: 8px;
+        }
+
+        .section-heading h2 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 32px;
+
+            color: var(--text);
+        }
+
+        .view-all {
+            color: var(--text);
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .view-all:hover {
+            color: var(--primary);
+        }
+
+        /* =========================
+           BOOK GRID
+        ========================= */
+
+        .book-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 24px;
+        }
+
+        .book-card {
+            transition: 0.4s;
+        }
+
+        .book-card:nth-child(2) {
+            margin-top: -32px;
+        }
+
+        .book-cover {
+            position: relative;
+
+            width: 100%;
+
+            aspect-ratio: 2 / 3;
+
+            overflow: hidden;
+
+            border-radius: 5px;
+
+            background: var(--surface);
+
+            box-shadow: 0 4px 15px var(--shadow);
+
+            transition: 0.5s;
+        }
+
+        .book-card:hover .book-cover {
+            transform: translateY(-8px);
+
+            box-shadow: 0 16px 40px var(--shadow);
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: 0.7s;
+        }
+
+        .book-card:hover .book-cover img {
+            transform: scale(1.04);
+        }
+
+        /* =========================
+           SAVE BUTTON
+        ========================= */
+
+        .save-button {
+            position: absolute;
+
+            right: 15px;
+            bottom: 15px;
+
+            width: 42px;
+            height: 42px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 248, 245, 0.95);
+
+            color: var(--text);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            opacity: 0;
+            transform: translateY(10px);
+
+            transition: 0.3s;
+        }
+
+        .book-card:hover .save-button {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .save-button:hover {
+            color: var(--primary);
+        }
+
+        .save-button.saved {
+            color: var(--primary);
+            background: var(--secondary);
+        }
+
+        /* =========================
+           BOOK INFORMATION
+        ========================= */
+
+        .book-info {
+            padding-top: 16px;
+        }
+
+        .book-category {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .book-title {
+            font-family: "Playfair Display", serif;
+
+            font-size: 23px;
+            font-weight: 600;
+
+            color: var(--text);
+
+            margin: 4px 0;
+
+            transition: 0.3s;
+        }
+
+        .book-card:hover .book-title {
+            color: var(--primary);
+        }
+
+        .book-author {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* =========================
+           HOW IT WORKS
+        ========================= */
+
+        .how-it-works {
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 80px 24px;
+        }
+
+        .process-heading {
+            text-align: center;
+
+            max-width: 650px;
+
+            margin: auto auto 60px;
+        }
+
+        .process-heading h2 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 32px;
+
+            color: var(--text);
+        }
+
+        .process-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 24px;
+
+            position: relative;
+        }
+
+        .process-card {
+            text-align: center;
+
+            padding: 32px 24px;
+
+            background: var(--surface-container);
+
+            border-radius: 5px;
+
+            transition: 0.3s;
+        }
+
+        .process-card:hover {
+            background: var(--surface-dark);
+
+            transform: translateY(-5px);
+        }
+
+        .process-icon {
+            width: 90px;
+            height: 90px;
+
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            background: var(--surface-dark);
+
+            color: var(--primary);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .process-icon span {
+            font-size: 40px;
+        }
+
+        .step-number {
+            font-size: 12px;
+
+            color: var(--text-secondary);
+
+            margin-bottom: 5px;
+        }
+
+        .process-card h3 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 23px;
+
+            color: var(--text);
+
+            margin-bottom: 10px;
+        }
+
+        .process-card p {
+            font-size: 14px;
+
+            color: var(--text-secondary);
+
+            line-height: 1.6;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: var(--surface-container);
+
+            padding: 70px 24px 25px;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+
+            margin: auto;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 60px;
+        }
+
+        .footer-left {
+            max-width: 400px;
+        }
+
+        .footer-left h3 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 24px;
+
+            margin-bottom: 8px;
+        }
+
+        .footer-left p {
+            color: var(--text-secondary);
+
+            font-size: 14px;
+        }
+
+        .newsletter {
+            display: flex;
+
+            margin-top: 20px;
+
+            gap: 8px;
+        }
+
+        .newsletter input {
+            flex: 1;
+
+            padding: 12px;
+
+            border: none;
+
+            border-bottom: 1px solid var(--text);
+
+            background: var(--surface-dark);
+
+            color: var(--text);
+
+            outline: none;
+        }
+
+        .newsletter button {
+            padding: 12px 22px;
+
+            background: var(--primary);
+
+            color: white;
+
+            transition: 0.3s;
+        }
+
+        .newsletter button:hover {
+            background: var(--primary-light);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 70px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+        .footer-title {
+            font-size: 12px;
+
+            color: var(--text-secondary);
+
+            letter-spacing: 0.15em;
+
+            text-transform: uppercase;
+        }
+
+        .footer-column a {
+            font-size: 14px;
+
+            color: var(--text-secondary);
+
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            max-width: 1200px;
+
+            margin: 50px auto 0;
+
+            padding-top: 20px;
+
+            border-top: 1px solid var(--border);
+
+            text-align: center;
+
+            font-size: 12px;
+
+            color: var(--text-secondary);
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-content {
+                width: 100%;
+            }
+
+            .hero-image-container {
+                width: 80%;
+            }
+
+            .book-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .book-card:nth-child(2) {
+                margin-top: 0;
+            }
+
+            .footer-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                height: 70px;
+            }
+
+            main {
+                padding-top: 70px;
+            }
+
+            .logo-text {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-image-container {
+                width: 100%;
+            }
+
+            .quote-card {
+                display: none;
+            }
+
+            .stats {
+                gap: 25px;
+            }
+
+            .featured {
+                padding: 60px 20px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .book-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .how-it-works {
+                padding: 60px 20px;
+            }
+
+            .footer-container {
+                gap: 40px;
+            }
+
+            .footer-links {
+                gap: 40px;
+            }
+
+            .newsletter {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <div class="navbar">
+
+            <div class="logo-section">
+
+                <img class="logo rp-logo-img" src="/static/logo.svg" alt="ReadPrint Logo">
+
+                <span class="logo-text">
+                    ReadPrint
+                </span>
+
+            </div>
+
+
+            <nav class="nav-links">
+
+                <a href="/" class="active">
+                    Home
+                </a>
+
+                <a href="/explore">
+                    Explore
+                </a>
+
+                <a href="/genre">
+                    Genres
+                </a>
+
+                <a href="/saved">
+                    Saved Books
+                </a>
+
+                <a href="/read">
+                    Read Books
+                </a>
+
+                <a href="/login">
+                    Login
+                </a>
+
+            </nav>
+
+
+            <div class="header-right">
+
+                <button class="theme-button" id="themeButton" aria-label="Toggle theme">
+                    <span class="material-symbols-outlined" id="themeIcon">
+                        dark_mode
+                    </span>
+                </button>
+
+                <div class="divider"></div>
+
+                <div class="profile rp-avatar-guest" aria-label="Sign in"></div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    A Sanctuary for Readers
+                </div>
+
+                <h1>
+                    Find the book you'll want to read next.
+                </h1>
+
+                <p class="hero-description">
+                    Curated recommendations, deep literary exploration,
+                    and a quiet space to build your personal library.
+                    Step away from the noise and into a world of words.
+                </p>
+
+                <a href="/explore" class="hero-button">
+                    Explore the Library
+                </a>
+
+
+                <div class="stats">
+
+                    <div>
+                        <span class="stat-number">
+                            12k+
+                        </span>
+
+                        <span class="stat-label">
+                            Curated Volumes
+                        </span>
+                    </div>
+
+
+                    <div>
+                        <span class="stat-number">
+                            Daily
+                        </span>
+
+                        <span class="stat-label">
+                            New Discoveries
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-image-container">
+
+                <img class="hero-image"
+                    src="https://lh3.googleusercontent.com/aida/AEtjO1VWo1E2Cv2_JDlyR4qOo_aqTPIwJRFD0yQvAGyLH5d0U2EV7BHcg3LmFG-E01UlTCAzeyTcULNkALrncrdrG8UqQ0FsYU92tuB93_RnEmpnN9zJUbt7VdiPlZieTbIb88zS0fOm5fmg3nyrUqDRbRmB6e6t3jo7Ww8C-sq9dvftvSLPfBaQys08TtaMi0Oh-RFUu5sxDK_rpt5m7WFV5-ELz1mAV_3z5t3v4_vfi2bOCSYr_PipnRm9ZlQ"
+                    alt="Atmospheric bookshelf">
+
+
+                <div class="quote-card">
+
+                    <span class="material-symbols-outlined quote-icon">
+                        auto_stories
+                    </span>
+
+                    <p>
+                        "A room without books is like a body without a soul."
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FEATURED BOOKS
+        ========================== -->
+
+        <section class="featured">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            Curated Collection
+                        </span>
+
+                        <h2>
+                            Stories worth discovering
+                        </h2>
+
+                    </div>
+
+                    <a href="/explore" class="view-all">
+                        View all collections →
+                    </a>
+
+                </div>
+
+
+                <div class="book-grid">
+
+
+                    <!-- BOOK 1 -->
+
+                    <article class="book-card">
+
+                        <div class="book-cover">
+
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo79z4dpDxrtuoPnQLoX6a2vBPS2WscmSWLMhBct-q0IDKqyFTV5MfUPa-gVBlYz5VZHNMALCxyO1RxL-a-AEK7jn8vwEupPa1FHXpafrVjk1U1W-AC8AmqtP_O5V7qGhRYwo8AB9jj8oHp-loQyW2ZMknArkcT9SndnijyPeVVUdBUHKApULA3ZWzQ__5q1mdDoQHQB_fzXoyfmUflhYJalOHsC_FU1DFcr8ZyzbUNwARXaL2sdv-1A"
+                                alt="The Midnight Library">
+
+                            <button class="save-button" onclick="saveBook(this, 'The Midnight Library')">
+                                <span class="material-symbols-outlined">
+                                    bookmark_add
+                                </span>
+                            </button>
+
+                        </div>
+
+
+                        <div class="book-info">
+
+                            <span class="book-category">
+                                Contemporary Fiction
+                            </span>
+
+                            <h3 class="book-title">
+                                The Midnight Library
+                            </h3>
+
+                            <span class="book-author">
+                                Matt Haig
+                            </span>
+
+                            <span class="rp-pages-pill">
+                                📄 304 pages
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- BOOK 2 -->
+
+                    <article class="book-card">
+
+                        <div class="book-cover">
+
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE50_oy5iScngmTFdWWA306DoUKxUL7A8o_QXOafjpWFw1KPc9RsQUnZc2QEvcEQe9WQ4OxWsSHTA7sKQz2xCq1i2pxjp0lK1UL_Cr3cArKcfGO4iw9tPWzhwUtQC7WRJQUNGw6zyz13TI05kqfShr7W9o59GqMaN0OGL2J9r7CxPkDDg5BRFv_cErScPD6deOtJsg7vPrYLLBtlzmBWDf2kNaArer0J7tndndKB7q0kwGLRh6Hw2wDQ"
+                                alt="Dune">
+
+                            <button class="save-button" onclick="saveBook(this, 'Dune')">
+                                <span class="material-symbols-outlined">
+                                    bookmark_add
+                                </span>
+                            </button>
+
+                        </div>
+
+
+                        <div class="book-info">
+
+                            <span class="book-category">
+                                Science Fiction
+                            </span>
+
+                            <h3 class="book-title">
+                                Dune
+                            </h3>
+
+                            <span class="book-author">
+                                Frank Herbert
+                            </span>
+
+                            <span class="rp-pages-pill">
+                                📄 688 pages
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- BOOK 3 -->
+
+                    <article class="book-card">
+
+                        <div class="book-cover">
+
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPq_uw2PU8ABAwTX5L1Vns5OCCOJG1bInYWXaTPx7ZB_QRPDAuuCCwY08VQNZglSoaiI5utsfMS_9G7-g5SkdPInNMfbZ5oKnJDE0LkV9Q4_b-LTy6rnUoKtR8f8-noZpnIuFqwcb7Uzk-yfCZhyHX6VDrleERYrV0g9M9iFiDKnmzt2rUCUBvg62mD7Skireo29iIXoVGRgZb_63fDjPfW-MB8A6m75dR8aSVpNgT0_ZRw6PWJ415tg"
+                                alt="Pride and Prejudice">
+
+                            <button class="save-button" onclick="saveBook(this, 'Pride and Prejudice')">
+                                <span class="material-symbols-outlined">
+                                    bookmark_add
+                                </span>
+                            </button>
+
+                        </div>
+
+
+                        <div class="book-info">
+
+                            <span class="book-category">
+                                Classic Literature
+                            </span>
+
+                            <h3 class="book-title">
+                                Pride and Prejudice
+                            </h3>
+
+                            <span class="book-author">
+                                Jane Austen
+                            </span>
+
+                            <span class="rp-pages-pill">
+                                📄 432 pages
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             HOW IT WORKS
+        ========================== -->
+
+        <section class="how-it-works">
+
+            <div class="process-heading">
+
+                <span class="section-label">
+                    The Process
+                </span>
+
+                <h2>
+                    Your reading journey, refined.
+                </h2>
+
+            </div>
+
+
+            <div class="process-grid">
+
+
+                <!-- STEP 1 -->
+
+                <div class="process-card">
+
+                    <div class="process-icon">
+
+                        <span class="material-symbols-outlined">
+                            search
+                        </span>
+
+                    </div>
+
+                    <div class="step-number">
+                        01
+                    </div>
+
+                    <h3>
+                        Search Intent
+                    </h3>
+
+                    <p>
+                        Look for specific titles, authors, or vague feelings.
+                        Our index is built for nuanced discovery.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="process-card">
+
+                    <div class="process-icon">
+
+                        <span class="material-symbols-outlined">
+                            explore
+                        </span>
+
+                    </div>
+
+                    <div class="step-number">
+                        02
+                    </div>
+
+                    <h3>
+                        Discover Context
+                    </h3>
+
+                    <p>
+                        Read reviews, explore connected themes,
+                        and understand a book's literary landscape.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="process-card">
+
+                    <div class="process-icon">
+
+                        <span class="material-symbols-outlined">
+                            library_add
+                        </span>
+
+                    </div>
+
+                    <div class="step-number">
+                        03
+                    </div>
+
+                    <h3>
+                        Curate Library
+                    </h3>
+
+                    <p>
+                        Save selections to your personal reading list,
+                        creating your own backlog of future adventures.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <div class="footer-left">
+
+                <h3>
+                    ReadPrint
+                </h3>
+
+                <p>
+                    Your quiet sanctuary for curated literary discoveries, saved reads, and thoughtful insights.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+
+                <div class="footer-column">
+
+                    <span class="footer-title">
+                        Library
+                    </span>
+
+                    <a href="/">
+                        Home
+                    </a>
+
+                    <a href="/explore">
+                        Explore
+                    </a>
+
+                    <a href="/genre">
+                        Genres
+                    </a>
+
+                    <a href="/saved">
+                        Saved Books
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 ReadPrint Literary Sanctuary.
+            All rights reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /* Theme toggle is handled uniformly by /static/app.js */
+
+
+        /* =========================
+           SAVE BOOK
+        ========================== */
+
+        function getSavedBooks() {
+            const raw = JSON.parse(localStorage.getItem("readprintSavedBooks")) || [];
+            const legacy = JSON.parse(localStorage.getItem("savedBooks")) || [];
+            const merged = [...raw];
+            legacy.forEach(item => {
+                const title = typeof item === "string" ? item : item.title;
+                if (title && !merged.some(b => (b.title || b) === title)) {
+                    merged.push(typeof item === "string" ? { title, author: "", genre: "", cover: "" } : item);
+                }
+            });
+            return merged;
+        }
+
+        function saveBook(button, bookName, bookData) {
+            if (window.event) window.event.stopPropagation();
+
+            let savedBooks = getSavedBooks();
+            const alreadySaved = savedBooks.some(book => (book.title || book) === bookName);
+
+            if (alreadySaved) {
+                savedBooks = savedBooks.filter(book => (book.title || book) !== bookName);
+                button.classList.remove("saved");
+                button.innerHTML = '<span class="material-symbols-outlined">bookmark_add</span>';
+            } else {
+                const card = button.closest(".book-card");
+                const entry = bookData || {
+                    title: bookName,
+                    author: card?.querySelector(".book-author")?.textContent.trim() || "",
+                    genre: card?.querySelector(".book-category")?.textContent.trim() || "",
+                    cover: card?.querySelector("img")?.src || ""
+                };
+                savedBooks.push(entry);
+                button.classList.add("saved");
+                button.innerHTML = '<span class="material-symbols-outlined">bookmark</span>';
+            }
+
+            localStorage.setItem("readprintSavedBooks", JSON.stringify(savedBooks));
+        }
+
+        function openBookDetails(book) {
+            if (book) {
+                sessionStorage.setItem("readprintSelectedBook", JSON.stringify(book));
+                const params = new URLSearchParams();
+                if (book.id) params.set("id", book.id);
+                if (book.title) params.set("title", book.title);
+                window.location.href = "/details?" + params.toString();
+            }
+        }
+
+        function wireFeaturedCards() {
+            const saved = getSavedBooks();
+            const heroImg = document.querySelector(".hero-image");
+            if (heroImg) {
+                heroImg.onerror = function () {
+                    this.onerror = null;
+                    this.src = "/static/cover-placeholder.svg";
+                };
+            }
+            document.querySelectorAll(".book-card").forEach(card => {
+                const title = card.querySelector(".book-title")?.textContent.trim() || "";
+                const author = card.querySelector(".book-author")?.textContent.trim() || "";
+                const genre = card.querySelector(".book-category")?.textContent.trim() || "";
+                const img = card.querySelector("img");
+                if (img) {
+                    img.onerror = function () {
+                        this.onerror = null;
+                        this.src = "/static/cover-placeholder.svg";
+                    };
+                    if (!img.complete || img.naturalWidth === 0) {
+                        img.src = "/static/cover-placeholder.svg";
+                    }
+                }
+                const cover = img?.src || "/static/cover-placeholder.svg";
+                const pagesText = card.querySelector(".rp-pages-pill")?.textContent.replace(/[^0-9]/g, "") || "";
+                const id = card.dataset.bookId || "";
+                const btn = card.querySelector(".save-button");
+                if (btn && saved.some(b => (b.title || b) === title)) {
+                    btn.classList.add("saved");
+                    btn.innerHTML = '<span class="material-symbols-outlined">bookmark</span>';
+                }
+                card.style.cursor = "pointer";
+                card.onclick = () => openBookDetails({ id, title, author, genre, cover, pageCount: pagesText });
+            });
+        }
+
+        async function loadTrendingBooks() {
+            try {
+                const res = await fetch("/api/trending?genre=bestseller%20fiction&max_results=3");
+                if (!res.ok) return;
+                const data = await res.json();
+                const list = (data.books || []).slice(0, 3);
+                if (list.length === 0) return;
+
+                const grid = document.querySelector(".book-grid");
+                if (!grid) return;
+                const saved = getSavedBooks();
+
+                grid.innerHTML = "";
+                list.forEach(book => {
+                    const thumb = (book.thumbnail || "").replace(/^http:\/\//i, "https://");
+                    const author = (book.authors && book.authors[0]) || "Unknown Author";
+                    const category = (book.categories && book.categories[0]) || "Featured";
+                    const isSaved = saved.some(b => (b.title || b) === book.title);
+                    const normalized = {
+                        id: book.id || "",
+                        title: book.title,
+                        author,
+                        genre: category,
+                        cover: thumb,
+                        description: book.description || "",
+                        publishedDate: book.publishedDate || "",
+                        pageCount: book.pageCount || "",
+                        isbn: book.isbn || "",
+                        prices: book.prices || {}
+                    };
+
+                    const card = document.createElement("article");
+                    card.className = "book-card";
+                    card.dataset.bookId = normalized.id;
+                    card.style.cursor = "pointer";
+
+                    const coverDiv = document.createElement("div");
+                    coverDiv.className = "book-cover";
+
+                    const img = document.createElement("img");
+                    img.src = thumb || "/static/cover-placeholder.svg";
+                    img.alt = book.title;
+                    img.onerror = function () {
+                        this.onerror = null;
+                        this.src = "/static/cover-placeholder.svg";
+                    };
+                    coverDiv.appendChild(img);
+
+                    const saveBtn = document.createElement("button");
+                    saveBtn.className = "save-button" + (isSaved ? " saved" : "");
+                    saveBtn.innerHTML = `<span class="material-symbols-outlined">${isSaved ? "bookmark" : "bookmark_add"}</span>`;
+                    saveBtn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        saveBook(saveBtn, book.title, normalized);
+                    });
+                    coverDiv.appendChild(saveBtn);
+
+                    const info = document.createElement("div");
+                    info.className = "book-info";
+                    info.innerHTML = `
+                        <span class="book-category"></span>
+                        <h3 class="book-title"></h3>
+                        <span class="book-author"></span>
+                        <span class="rp-pages-pill"></span>
+                    `;
+                    info.querySelector(".book-category").textContent = category;
+                    info.querySelector(".book-title").textContent = book.title;
+                    info.querySelector(".book-author").textContent = author;
+                    info.querySelector(".rp-pages-pill").textContent = book.pageCount
+                        ? ("📄 " + book.pageCount + " pages")
+                        : "📄 Pages vary";
+
+                    card.appendChild(coverDiv);
+                    card.appendChild(info);
+                    card.addEventListener("click", () => openBookDetails(normalized));
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                console.warn("Could not load trending books:", err);
+            }
+        }
+
+        wireFeaturedCards();
+        loadTrendingBooks();
+
+    </script>
+    <script src="/static/app.js?v=6"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,397 @@
+import os
+import requests
+import numpy as np
+import anthropic
+
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+from typing import Optional, List
+from dotenv import load_dotenv
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+
+load_dotenv()
+
+GOOGLE_BOOKS_API_KEY = os.getenv("GOOGLE_BOOKS_API_KEY")
+RAPIDAPI_KEY = os.getenv("RAPIDAPI_KEY")
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
+
+app = FastAPI(title="ReadPrint API", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Serve HTML/CSS/JS from the static folder
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+print("Loading sentence transformer model...")
+embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+print("Model ready")
+
+claude_client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+
+book_cache = {}
+
+
+# ───────────── Models ─────────────
+
+class RatingItem(BaseModel):
+    title: str
+    author: str
+    description: str
+    rating: int  # 1 to 5
+
+
+class RecommendRequest(BaseModel):
+    ratings: List[RatingItem]
+    max_results: Optional[int] = 8
+
+
+# ───────────── Pages ─────────────
+
+@app.get("/")
+def page_landing():
+    return FileResponse("static/Landingpage.html")
+
+
+@app.get("/explore")
+def page_explore():
+    return FileResponse("static/explore.html")
+
+
+@app.get("/genre")
+def page_genre():
+    return FileResponse("static/genre.html")
+
+
+@app.get("/saved")
+def page_saved():
+    return FileResponse("static/saved_books.html")
+
+
+@app.get("/details")
+def page_details():
+    return FileResponse("static/details.html")
+
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok", "model": "all-MiniLM-L6-v2"}
+
+
+# ───────────── API ─────────────
+
+@app.get("/api/search")
+def search_books(q: str, max_results: int = 10):
+    if not q.strip():
+        raise HTTPException(status_code=400, detail="Query cannot be empty.")
+    key = f"search:{q}:{max_results}"
+    if key in book_cache:
+        return book_cache[key]
+    books = _google_books_search(q, max_results)
+    result = {"books": books, "total": len(books)}
+    book_cache[key] = result
+    return result
+
+
+@app.get("/api/book/{book_id}")
+def get_book_detail(book_id: str):
+    key = f"book:{book_id}"
+    if key in book_cache:
+        return book_cache[key]
+
+    response = requests.get(
+        f"https://www.googleapis.com/books/v1/volumes/{book_id}",
+        params={"key": GOOGLE_BOOKS_API_KEY},
+        timeout=8,
+    )
+    if response.status_code != 200:
+        raise HTTPException(status_code=404, detail="Book not found.")
+
+    book = _parse_google_book(response.json())
+    if not book:
+        raise HTTPException(status_code=404, detail="Book has no description.")
+
+    author = book["authors"][0] if book["authors"] else ""
+    book["prices"] = {**book["prices"], **_fetch_all_prices(book["title"], author)}
+
+    book_cache[key] = book
+    return book
+
+
+@app.post("/api/recommend")
+def recommend_books(request: RecommendRequest):
+    if not request.ratings:
+        raise HTTPException(status_code=400, detail="Provide at least one rated book.")
+
+    # 1. Embed rated books
+    rated_embeddings = embedding_model.encode([r.description for r in request.ratings])
+
+    # 2. Weighted taste vector
+    weights = np.array([r.rating for r in request.ratings], dtype=float)
+    if weights.sum() == 0:
+        raise HTTPException(status_code=400, detail="Ratings must be 1-5.")
+    weights = weights / weights.sum()
+    taste_vector = np.average(rated_embeddings, axis=0, weights=weights)
+
+    # 3. Candidate pool from Google Books
+    candidates = []
+    seen = {r.title.lower() for r in request.ratings}
+    for query in _build_candidate_queries(request.ratings):
+        for book in _google_books_search(query, 10):
+            k = book["title"].lower()
+            if k not in seen:
+                seen.add(k)
+                candidates.append(book)
+        if len(candidates) >= 50:
+            break
+
+    if not candidates:
+        raise HTTPException(status_code=404, detail="Could not find candidate books.")
+
+    # 4. Embed candidates
+    candidate_embeddings = embedding_model.encode([c["description"] for c in candidates])
+
+    # 5. Cosine similarity
+    scores = cosine_similarity([taste_vector], candidate_embeddings)[0]
+    top_indices = np.argsort(scores)[::-1][: request.max_results]
+
+    top_books = []
+    for idx in top_indices:
+        book = candidates[idx].copy()
+        book["match_score"] = round(float(scores[idx]), 4)
+        book["match_percent"] = round(float(scores[idx]) * 100)
+        top_books.append(book)
+
+    # 6. Claude review + teaser
+    for book in top_books:
+        author = book["authors"][0] if book["authors"] else "Unknown"
+        ai = _generate_ai_review(book["title"], author, book["description"], request.ratings)
+        book["ai_review"] = ai["review"]
+        book["ai_plot_teaser"] = ai["teaser"]
+
+    # 7. Live prices for top 3 only (keeps it fast)
+    for book in top_books[:3]:
+        author = book["authors"][0] if book["authors"] else ""
+        book["prices"] = {**book["prices"], **_fetch_all_prices(book["title"], author)}
+
+    return {
+        "recommendations": top_books,
+        "total": len(top_books),
+        "taste_summary": _build_taste_summary(request.ratings),
+    }
+
+
+@app.get("/api/trending")
+def trending_books(genre: str = "bestseller fiction", max_results: int = 12):
+    key = f"trending:{genre}:{max_results}"
+    if key in book_cache:
+        return book_cache[key]
+    result = {"books": _google_books_search(genre, max_results)}
+    book_cache[key] = result
+    return result
+
+
+@app.get("/api/genre/{genre_name}")
+def books_by_genre(genre_name: str, max_results: int = 12):
+    key = f"genre:{genre_name}:{max_results}"
+    if key in book_cache:
+        return book_cache[key]
+    result = {
+        "genre": genre_name,
+        "books": _google_books_search(f"subject:{genre_name}", max_results),
+    }
+    book_cache[key] = result
+    return result
+
+
+# ───────────── Helpers ─────────────
+
+def _parse_google_book(item: dict):
+    info = item.get("volumeInfo", {})
+    sale = item.get("saleInfo", {})
+
+    description = (info.get("description") or "").strip()
+    if len(description) < 30:
+        return None
+
+    retail = sale.get("retailPrice", {})
+    google_price = retail.get("amount")
+    is_free = sale.get("saleability") == "FREE"
+
+    return {
+        "id": item.get("id"),
+        "title": info.get("title", "Unknown Title"),
+        "authors": info.get("authors", ["Unknown Author"]),
+        "description": description,
+        "categories": info.get("categories", []),
+        "thumbnail": info.get("imageLinks", {}).get("thumbnail", ""),
+        "averageRating": info.get("averageRating"),
+        "pageCount": info.get("pageCount"),
+        "publishedDate": info.get("publishedDate", ""),
+        "isbn": next(
+            (i["identifier"] for i in info.get("industryIdentifiers", [])
+             if i.get("type") == "ISBN_13"),
+            None,
+        ),
+        "prices": {
+            "google_play": {
+                "price": f"₹{int(google_price)}" if google_price else ("Free" if is_free else None),
+                "link": sale.get("buyLink"),
+                "free": is_free,
+            }
+        },
+    }
+
+
+def _google_books_search(query: str, max_results: int = 10) -> list:
+    try:
+        response = requests.get(
+            "https://www.googleapis.com/books/v1/volumes",
+            params={
+                "q": query,
+                "maxResults": min(max_results, 40),
+                "langRestrict": "en",
+                "printType": "books",
+                "orderBy": "relevance",
+                "key": GOOGLE_BOOKS_API_KEY,
+            },
+            timeout=8,
+        )
+        items = response.json().get("items", [])
+        books = [_parse_google_book(i) for i in items]
+        return [b for b in books if b]
+    except Exception as e:
+        print(f"Google Books error: {e}")
+        return []
+
+
+def _build_candidate_queries(ratings: List[RatingItem]) -> list:
+    queries = [f"books similar to {r.title}" for r in ratings if r.rating >= 4]
+    queries += [
+        "bestselling literary fiction",
+        "acclaimed science fiction novels",
+        "popular fantasy books",
+        "bestselling thriller mystery",
+        "award winning nonfiction",
+    ]
+    return queries[:6]
+
+
+def _fetch_all_prices(title: str, author: str) -> dict:
+    q = f"{title} {author}".replace(" ", "+")
+    return {
+        "amazon": _fetch_amazon_price(title, author, kindle=False),
+        "kindle": _fetch_amazon_price(title, author, kindle=True),
+        "audible": {
+            "price": "See price",
+            "link": f"https://www.audible.in/search?keywords={q}",
+        },
+        "open_library": _fetch_open_library(title, author),
+    }
+
+
+def _fetch_amazon_price(title: str, author: str, kindle: bool = False) -> dict:
+    if not RAPIDAPI_KEY:
+        return {"price": None, "link": None}
+    try:
+        response = requests.get(
+            "https://real-time-amazon-data.p.rapidapi.com/search",
+            headers={
+                "X-RapidAPI-Key": RAPIDAPI_KEY,
+                "X-RapidAPI-Host": "real-time-amazon-data.p.rapidapi.com",
+            },
+            params={
+                "query": f"{title} {author} {'Kindle Edition' if kindle else 'book'}",
+                "country": "IN",
+                "category": "Kindle Store" if kindle else "Books",
+            },
+            timeout=5,
+        )
+        products = response.json().get("data", {}).get("products", [])
+        if products:
+            p = products[0]
+            return {"price": p.get("product_price"), "link": p.get("product_url")}
+    except Exception as e:
+        print(f"Amazon price error: {e}")
+    return {"price": None, "link": None}
+
+
+def _fetch_open_library(title: str, author: str) -> dict:
+    try:
+        response = requests.get(
+            "https://openlibrary.org/search.json",
+            params={"q": f"{title} {author}", "limit": 1},
+            timeout=5,
+        )
+        docs = response.json().get("docs", [])
+        if docs:
+            key = docs[0].get("key", "")
+            status = docs[0].get("availability", {}).get("status", "")
+            return {
+                "price": "Free" if status == "borrow_available" else "Check",
+                "link": f"https://openlibrary.org{key}",
+                "free": status == "borrow_available",
+            }
+    except Exception as e:
+        print(f"Open Library error: {e}")
+    q = f"{title} {author}".replace(" ", "+")
+    return {"price": "Check", "link": f"https://openlibrary.org/search?q={q}", "free": False}
+
+
+def _generate_ai_review(title, author, description, ratings: List[RatingItem]) -> dict:
+    liked = [r.title for r in ratings if r.rating >= 4]
+    hint = f"The reader loved: {', '.join(liked)}." if liked else ""
+
+    prompt = f"""You are a warm literary critic writing for a book discovery app called ReadPrint.
+
+Book: "{title}" by {author}
+Synopsis: {description[:600]}
+{hint}
+
+Write exactly two things:
+REVIEW: A 2-sentence personal review explaining why this book suits the reader's taste. Be specific and warm.
+TEASER: One sentence teasing the plot without spoiling the ending.
+
+No extra text or preamble."""
+
+    try:
+        message = claude_client.messages.create(
+            model="claude-sonnet-4-6",
+            max_tokens=300,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        review, teaser = "", ""
+        for line in message.content[0].text.strip().splitlines():
+            if line.startswith("REVIEW:"):
+                review = line.replace("REVIEW:", "").strip()
+            elif line.startswith("TEASER:"):
+                teaser = line.replace("TEASER:", "").strip()
+        return {"review": review, "teaser": teaser}
+    except Exception as e:
+        print(f"Claude error for '{title}': {e}")
+        return {"review": "", "teaser": ""}
+
+
+def _build_taste_summary(ratings: List[RatingItem]) -> str:
+    loved = [r.title for r in ratings if r.rating >= 4]
+    disliked = [r.title for r in ratings if r.rating <= 2]
+    parts = []
+    if loved:
+        parts.append(f"loved {', '.join(loved)}")
+    if disliked:
+        parts.append(f"didn't enjoy {', '.join(disliked)}")
+    return "You " + " and ".join(parts) + "." if parts else "No strong preferences yet."
+
+
+if __name__ == "__main__":
+    import uvicorn
+    port = int(os.getenv("PORT", 8000))
+    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=False)

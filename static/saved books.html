@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReadPrint - Saved Books</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/shared.css?v=6">
+
+
+    <style>
+        /* ==============================
+           RESET
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #fff8f5;
+            color: #221a15;
+            overscroll-behavior: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* ==============================
+           COLORS
+        ============================== */
+
+        :root {
+            --surface: #fff8f5;
+            --surface-container-high: #f5e5dd;
+            --surface-container-low: #fff1ea;
+            --surface-dim: #e7d7cf;
+            --primary: #8d4b00;
+            --primary-container: #b15f00;
+            --on-primary: #ffffff;
+            --on-surface: #221a15;
+            --on-surface-variant: #554336;
+            --outline-variant: #dbc2b0;
+        }
+
+
+        /* ==============================
+           TYPOGRAPHY
+        ============================== */
+
+        .headline-md {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .display-lg {
+            font-family: "Playfair Display", serif;
+            font-size: 56px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+        }
+
+        .headline-lg {
+            font-family: "Playfair Display", serif;
+            font-size: 32px;
+            line-height: 1.3;
+            font-weight: 600;
+        }
+
+        .body-md {
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .body-lg {
+            font-size: 18px;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .label-md {
+            font-size: 14px;
+            line-height: 1.2;
+            letter-spacing: 0.04em;
+            font-weight: 500;
+        }
+
+        .label-sm {
+            font-size: 12px;
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+            font-weight: 600;
+        }
+
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 50;
+
+            background: rgba(255, 248, 245, 0.80);
+            backdrop-filter: blur(18px);
+
+            box-shadow: 0 1px 8px rgba(51, 42, 37, 0.04);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            height: 80px;
+            margin: auto;
+            padding: 0 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+
+        /* Logo */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand img {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+
+        /* Navigation */
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--on-surface-variant);
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--on-surface);
+        }
+
+        nav a.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+
+        /* Header Right */
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .theme-button {
+            width: 40px;
+            height: 40px;
+
+            border: none;
+            background: transparent;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transition: 0.3s ease;
+        }
+
+        .theme-button:hover {
+            background: var(--surface-container-high);
+        }
+
+        .material-symbols-outlined {
+            font-size: 24px;
+        }
+
+        .header-divider {
+            width: 1px;
+            height: 24px;
+            background: rgba(136, 115, 100, 0.3);
+        }
+
+        .profile-image {
+            width: 36px;
+            height: 36px;
+
+            border-radius: 50%;
+            background: #b15f00;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(51, 42, 37, 0.14);
+        }
+
+
+        /* ==============================
+           MAIN
+        ============================== */
+
+        main {
+            padding-top: 80px;
+            min-height: 100vh;
+            background: var(--surface);
+        }
+
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .hero {
+            width: 100%;
+            position: relative;
+
+            padding: 64px 24px 32px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            text-align: center;
+
+            z-index: 10;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(to bottom,
+                    rgba(245, 229, 221, 0.5),
+                    transparent);
+
+            filter: blur(30px);
+
+            z-index: -1;
+        }
+
+        .hero h1 {
+            color: var(--on-surface);
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: var(--on-surface-variant);
+
+            max-width: 700px;
+
+            margin-bottom: 32px;
+        }
+
+
+        /* ==============================
+           VIEW TOGGLE
+        ============================== */
+
+        .view-toggle {
+            display: flex;
+            align-items: center;
+
+            gap: 4px;
+
+            background: var(--surface-container-high);
+
+            padding: 4px;
+
+            border-radius: 999px;
+
+            box-shadow: 0 2px 10px rgba(51, 42, 37, 0.04);
+        }
+
+        .view-button {
+            border: none;
+
+            padding: 10px 24px;
+
+            border-radius: 999px;
+
+            background: transparent;
+
+            color: var(--on-surface-variant);
+
+            cursor: pointer;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            transition: 0.3s ease;
+        }
+
+        .view-button:hover {
+            color: var(--on-surface);
+        }
+
+        .view-button.active {
+            background: var(--surface);
+
+            color: var(--on-surface);
+
+            box-shadow: 0 2px 6px rgba(51, 42, 37, 0.08);
+        }
+
+
+        /* ==============================
+           BOOK COLLECTION
+        ============================== */
+
+        .collection {
+            width: 100%;
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 0 24px 64px;
+
+            opacity: 1;
+
+            transition: opacity 0.5s ease;
+        }
+
+
+        /* ==============================
+           SHELF
+        ============================== */
+
+        .shelf {
+            position: relative;
+
+            width: 100%;
+
+            padding-top: 32px;
+            padding-bottom: 64px;
+
+            margin-bottom: 32px;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: flex-end;
+        }
+
+        .shelf::before {
+            content: "";
+
+            position: absolute;
+
+            bottom: 64px;
+            left: 16px;
+            right: 16px;
+
+            height: 128px;
+
+            background: linear-gradient(to top,
+                    rgba(231, 215, 207, 0.4),
+                    transparent);
+
+            border-radius: 24px 24px 0 0;
+
+            z-index: 0;
+        }
+
+        .shelf.second::before {
+            left: 48px;
+            right: 48px;
+            height: 96px;
+        }
+
+        .books-row {
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+
+            align-items: flex-end;
+            justify-content: center;
+
+            gap: 48px;
+
+            padding: 0 32px;
+        }
+
+
+        /* ==============================
+           BOOK
+        ============================== */
+
+        .book {
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            flex-shrink: 0;
+
+            width: 192px;
+
+            transition:
+                transform 0.5s ease;
+        }
+
+        .book:hover {
+            transform: translateY(-12px);
+        }
+
+        .book.small {
+            width: 176px;
+        }
+
+        .book.large {
+            width: 224px;
+        }
+
+        .book-cover {
+            width: 100%;
+
+            aspect-ratio: 2 / 3;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 4px;
+
+            background: var(--surface-container-high);
+
+            box-shadow:
+                0 8px 30px rgba(51, 42, 37, 0.15);
+        }
+
+        .book.large .book-cover {
+            box-shadow:
+                0 12px 40px rgba(51, 42, 37, 0.20);
+        }
+
+        .book-cover::before {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            border: 1px solid rgba(255, 255, 255, 0.3);
+
+            z-index: 2;
+
+            pointer-events: none;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform 0.7s ease;
+        }
+
+        .book:hover .book-cover img {
+            transform: scale(1.05);
+        }
+
+        .grayscale img {
+            filter: grayscale(100%);
+        }
+
+
+        /* ==============================
+           BOOK INFORMATION
+        ============================== */
+
+        .book-info {
+            position: static;
+            width: 100%;
+            margin-top: 12px;
+            text-align: center;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .book-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--on-surface);
+            white-space: normal;
+            overflow-wrap: break-word;
+            line-height: 1.3;
+        }
+
+        .book-author {
+            margin-top: 4px;
+
+            font-size: 12px;
+
+            color: var(--on-surface-variant);
+        }
+
+
+        /* ==============================
+           EMPTY STATE
+        ============================== */
+
+        .empty-state {
+            width: 100%;
+            max-width: 800px;
+
+            margin: auto;
+
+            padding: 64px 24px;
+
+            min-height: 512px;
+
+            display: none;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            opacity: 0;
+
+            transition: opacity 0.5s ease;
+        }
+
+        .empty-state.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .empty-illustration {
+            width: 256px;
+            height: 256px;
+
+            margin-bottom: 32px;
+
+            color: rgba(136, 115, 100, 0.6);
+        }
+
+        .empty-illustration svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .empty-state h2 {
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            max-width: 450px;
+
+            margin-bottom: 32px;
+
+            color: var(--on-surface-variant);
+        }
+
+
+        /* ==============================
+           EXPLORE BUTTON
+        ============================== */
+
+        .explore-button {
+            border: none;
+
+            background: var(--primary);
+
+            color: var(--on-primary);
+
+            padding: 16px 32px;
+
+            border-radius: 999px;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            transition: 0.3s ease;
+        }
+
+        .explore-button:hover {
+            background: var(--primary-container);
+
+            box-shadow:
+                0 8px 20px rgba(141, 75, 0, 0.3);
+        }
+
+        .explore-button .material-symbols-outlined {
+            font-size: 18px;
+
+            transition: transform 0.3s ease;
+        }
+
+        .explore-button:hover .material-symbols-outlined {
+            transform: translateX(4px);
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            width: 100%;
+
+            background: var(--surface-container-low);
+
+            border-top: 1px solid rgba(219, 194, 176, 0.1);
+
+            padding: 64px 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 0 24px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 24px;
+        }
+
+        .newsletter {
+            max-width: 380px;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+        .newsletter p {
+            color: var(--on-surface-variant);
+        }
+
+        .subscribe-box {
+            margin-top: 16px;
+
+            display: flex;
+
+            gap: 8px;
+        }
+
+        .subscribe-box input {
+            flex: 1;
+
+            min-width: 0;
+
+            background: var(--surface-dim);
+
+            border: none;
+
+            border-bottom: 1px solid var(--on-surface);
+
+            padding: 10px 16px;
+
+            outline: none;
+
+            font-size: 16px;
+        }
+
+        .subscribe-box button {
+            border: none;
+
+            background: var(--primary);
+
+            color: white;
+
+            padding: 10px 24px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            transition: 0.3s ease;
+        }
+
+        .subscribe-box button:hover {
+            background: var(--primary-container);
+        }
+
+
+        /* Footer Links */
+
+        .footer-links {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 64px;
+        }
+
+        .footer-column {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 16px;
+        }
+
+        .footer-heading {
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.15em;
+
+            color: rgba(85, 67, 54, 0.6);
+        }
+
+        .footer-column a {
+            font-size: 16px;
+
+            color: var(--on-surface-variant);
+
+            transition: 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+
+
+        /* Copyright */
+
+        .copyright {
+            max-width: 1200px;
+
+            margin: 64px auto 0;
+
+            padding: 16px 24px 0;
+
+            border-top: 1px solid rgba(219, 194, 176, 0.1);
+
+            text-align: center;
+
+            color: rgba(85, 67, 54, 0.4);
+
+            font-size: 12px;
+        }
+
+
+        /* ==============================
+           RESPONSIVE DESIGN
+        ============================== */
+
+        @media (max-width: 900px) {
+
+            nav {
+                display: none;
+            }
+
+            .books-row {
+                gap: 32px;
+            }
+
+            .book {
+                width: 150px;
+            }
+
+            .book.large {
+                width: 180px;
+            }
+
+            .book.small {
+                width: 140px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            .brand-name {
+                display: none;
+            }
+
+            .display-lg {
+                font-size: 36px;
+                line-height: 1.2;
+            }
+
+            .hero {
+                padding-top: 48px;
+            }
+
+            .books-row {
+                flex-wrap: wrap;
+
+                gap: 32px;
+
+                padding: 0 16px;
+            }
+
+            .book,
+            .book.large,
+            .book.small {
+                width: 130px;
+            }
+
+            .shelf {
+                margin-bottom: 16px;
+            }
+
+            .footer-links {
+                gap: 32px;
+            }
+
+            .subscribe-box {
+                flex-direction: column;
+            }
+
+            .subscribe-box button {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+     HEADER
+========================================= -->
+
+    <header>
+
+        <div class="header-container">
+
+            <!-- Logo -->
+            <div class="brand">
+
+                <img class="rp-logo-img" src="/static/logo.svg" alt="ReadPrint Logo">
+
+                <span class="brand-name">
+                    ReadPrint
+                </span>
+
+            </div>
+
+
+            <!-- Navigation -->
+
+            <nav>
+
+                <a href="/">Home</a>
+
+                <a href="/explore">Explore</a>
+
+                <a href="/genre">Genres</a>
+
+                <a href="/saved" id="navSaved" class="active">
+                    Saved Books
+                </a>
+
+                <a href="/read" id="navRead">
+                    Read Books
+                </a>
+
+                <a href="/login">
+                    Login
+                </a>
+
+            </nav>
+
+
+            <!-- Right Side -->
+
+            <div class="header-right">
+
+                <button class="theme-button" id="themeButton" aria-label="Toggle Theme">
+                    <span class="material-symbols-outlined" id="themeIcon">
+                        dark_mode
+                    </span>
+                </button>
+
+                <div class="header-divider"></div>
+
+                <div class="profile-image rp-avatar-guest" aria-label="Sign in"></div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+     MAIN
+========================================= -->
+
+    <main>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h1 class="display-lg" id="shelfHeading">
+                My Saved Books
+            </h1>
+
+            <p class="body-lg" id="shelfSubtitle">
+                Your saved books to read next.
+            </p>
+
+
+            <!-- Toggle -->
+
+            <div class="view-toggle">
+
+                <button class="view-button active" id="btn-saved">
+                    Saved Books
+                </button>
+
+                <button class="view-button" id="btn-read">
+                    Already Read Books
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+         POPULATED COLLECTION
+    ====================================== -->
+
+        <section class="rp-library-grid" id="view-populated">
+            <!-- Column 1: Saved Books -->
+            <div class="rp-library-col" id="colSaved">
+                <div class="rp-col-header">
+                    <h2 class="rp-col-title">🔖 Saved Books</h2>
+                    <span class="rp-col-count" id="savedCount">0</span>
+                </div>
+                <div class="rp-col-list" id="savedList"></div>
+            </div>
+
+            <!-- Column 2: Already Read Books -->
+            <div class="rp-library-col" id="colRead">
+                <div class="rp-col-header">
+                    <h2 class="rp-col-title">📖 Already Read Books</h2>
+                    <span class="rp-col-count" id="readCount">0</span>
+                </div>
+                <div class="rp-col-list" id="readList"></div>
+            </div>
+        </section>
+
+        <!-- Hidden legacy preview container kept empty for compatibility -->
+        <template id="legacyShelfBackup">
+
+
+            <!-- BOOK 1 -->
+
+            <a href="#" class="book">
+
+                <div class="book-cover">
+
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwXCzif0aAi9LYBJ5hWc9S5BuxoAYdZZPZIH4IqQ47wWW6zz5ags0OnpP6gvDEyxlDa3awJTLXd3orJWZaeb3iKRlJ7YFC2qrDR9hAe3ZHg56XSie1daBUxcA6Cge4hhOJy5O6jYBTh_hgTRXCzyonSQzbrzX0BNJkrkgFa43VG_WhMaF2tDqKd08LurmEgFzMPtLWCl7KS1oL0cPPMOWuyuAcvU5wnxJE1yCHePt80hNHf6N6vRZcwA"
+                        alt="The Quiet Woods">
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        The Quiet Woods
+                    </div>
+
+                    <div class="book-author">
+                        Elias Thorne
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- BOOK 2 -->
+
+            <a href="#" class="book large">
+
+                <div class="book-cover">
+
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLUqkfR6MRsbx823bP_wRNchxKO_QhS7w-POMwucPTL1PSN32oILvlMj5vDC-Ftfpwdg72iUL4IVupW6K1wVChtaeBGidOgbFU6fPE85GPNQVaY8N5QoAlGvwLh-ccj3WIRhhbJCgXMf0_78YKVXB8XcOMD5X_bCcH2-KmiTJQmvm2uJhN4xapWWm1Smk9v8Gnh7zMy1k5pEYoM29JldfXGzRmJQ6KfRKoz8qkD9x_SfNurhJLf5ETSg"
+                        alt="Shattered Glass Architecture">
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        Shattered Glass Architecture
+                    </div>
+
+                    <div class="book-author">
+                        Vera Sterling
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- BOOK 3 -->
+
+            <a href="#" class="book">
+
+                <div class="book-cover">
+
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsUeht3rOhtXrzC9XoCSkn114qe6acCZk9Hyam3Qg1bEIWy0dv2NtFvBlzNG_HTl-Il88oMSa0QjV9PKYzLAwoQF9ZqemuwOVEJulA4jmxf9APD9ipocBy9ktWebLeTvFTGokgTQ_FRvDgRP69_XceuY2H8LP0OLj8u_cDrG2YxycVc8JP7UFkPUshUnAZX6kIImAKVV4RSDK2GUYX2MpT-qETA0VdPgf-ckajFA0dPiAyhkgZOhY57Q"
+                        alt="Roots & Memory">
+
+                </div>
+
+                <div class="book-info">
+
+                    <div class="book-title">
+                        Roots & Memory
+                    </div>
+
+                    <div class="book-author">
+                        Clara Reed
+                    </div>
+
+                </div>
+
+            </a>
+
+            </div>
+
+            </div>
+
+
+
+            <!-- SHELF 2 -->
+
+            <div class="shelf second">
+
+                <div class="books-row">
+
+
+                    <!-- BOOK 4 -->
+
+                    <a href="#" class="book small">
+
+                        <div class="book-cover grayscale">
+
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgVvgAThJ-yfMHIpAY1EOoUvckBlOP3SYDdGbccklapFU9GBkrEWqkwQ6qCzBn4q7SDefH0sJmCs3UJ4SvpXidZMAZjwKEgJkD1NlK5qGy5rpybtPbTWgvqDVxZePZQH29DGCK5TDxuTEBT002yUx-3nNrtyIcqScgULCgt0MC-7IDaZPFRzsneydTZQhD-F3cw3hgYN9PWLtjrsFC2SbOc-fKrM1PS6UW4V8XGsfp8_e7oB_QC_mRxw"
+                                alt="The Observer Effect">
+
+                        </div>
+
+                        <div class="book-info">
+
+                            <div class="book-title">
+                                The Observer Effect
+                            </div>
+
+                            <div class="book-author">
+                                J.D. Vance
+                            </div>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <!-- BOOK 5 -->
+
+                    <a href="#" class="book large">
+
+                        <div class="book-cover">
+
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB94fLB7mq0gDHdq8jMdCBQwSAEXCMr6GVaKen5obzYgcuV3EbnyEBow0-oFy-3SRL5_eYkT8seSKUM2FduDSph08F1c5dYmtB-vnlXKvrKRTKZ1RbFGrEC0fAvTwnHp1tZmRmLpgoq0awqNzSK-BeqpWLVR9hduj12am4yaoOvQgYwVKm_2b2wnJVW__S6fES7Jqkr29fzUgcTsmsplvjlfFxceR2g7y6MRpa3CDw1oZ0GsEix8l9t_g"
+                                alt="City of Echoes">
+
+                        </div>
+
+                        <div class="book-info">
+
+                            <div class="book-title">
+                                City of Echoes
+                            </div>
+
+                            <div class="book-author">
+                                Marcus Hale
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </template>
+
+
+
+        <!-- =====================================
+         EMPTY STATE
+    ====================================== -->
+
+        <section class="empty-state" id="view-empty">
+
+            <div class="empty-illustration">
+
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                    <!-- Shelf -->
+
+                    <path d="M20 160 L180 160" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+
+                    <path d="M30 170 L170 170" stroke="currentColor" stroke-width="1" opacity="0.5"
+                        stroke-linecap="round" />
+
+
+                    <!-- Book -->
+
+                    <path d="M80 160 L60 70 L85 65 L105 155 Z" fill="var(--surface)" stroke="currentColor"
+                        stroke-width="2" stroke-linejoin="round" />
+
+                    <!-- Book Lines -->
+
+                    <path d="M70 115 L90 110" stroke="currentColor" stroke-width="1" opacity="0.5" />
+
+                    <path d="M65 95 L85 90" stroke="currentColor" stroke-width="1" opacity="0.5" />
+
+
+                    <!-- Plant -->
+
+                    <path d="M140 160 L140 100" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+
+                    <path d="M140 130 C150 120 160 130 155 145" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" />
+
+                    <path d="M140 115 C130 105 120 115 125 130" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" />
+
+
+                    <!-- Floating Dots -->
+
+                    <circle cx="110" cy="50" r="2" fill="currentColor" />
+
+                    <circle cx="140" cy="70" r="1.5" fill="currentColor" />
+
+                    <circle cx="70" cy="40" r="1" fill="currentColor" />
+
+                </svg>
+
+            </div>
+
+
+            <h2 class="headline-lg">
+                Your shelf is waiting
+            </h2>
+
+            <p class="body-md">
+                Every great library begins with a single volume.
+                Discover new worlds, timeless classics, and hidden gems
+                to begin building your personal sanctuary.
+            </p>
+
+
+            <button class="explore-button">
+
+                Explore Books
+
+                <span class="material-symbols-outlined">
+                    arrow_forward
+                </span>
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================
+     FOOTER
+========================================= -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <!-- Brand Summary -->
+
+            <div class="newsletter">
+
+                <h3 class="headline-md">
+                    ReadPrint
+                </h3>
+
+                <p class="body-md">
+                    Your quiet sanctuary for curated literary discoveries, saved reads, and thoughtful insights.
+                </p>
+
+            </div>
+
+
+            <!-- Footer Links -->
+
+            <div class="footer-links">
+
+
+                <div class="footer-column">
+
+                    <span class="footer-heading">
+                        Library
+                    </span>
+
+                    <a href="/">
+                        Home
+                    </a>
+
+                    <a href="/explore">
+                        Explore
+                    </a>
+
+                    <a href="/genre">
+                        Genres
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+
+        <div class="copyright">
+
+            © 2024 ReadPrint Literary Sanctuary.
+            All rights reserved.
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const SAVED_KEY = "readprintSavedBooks";
+            const READ_KEY = "readprintReadBooks";
+            const LEGACY_SAVED_KEY = "savedBooks";
+
+            const btnSaved = document.getElementById("btn-saved");
+            const btnRead = document.getElementById("btn-read");
+            const colSaved = document.getElementById("colSaved");
+            const colRead = document.getElementById("colRead");
+            const shelfHeading = document.getElementById("shelfHeading");
+            const shelfSubtitle = document.getElementById("shelfSubtitle");
+            const viewPopulated = document.getElementById("view-populated");
+            const viewEmpty = document.getElementById("view-empty");
+            const savedListEl = document.getElementById("savedList");
+            const readListEl = document.getElementById("readList");
+            const savedCountEl = document.getElementById("savedCount");
+            const readCountEl = document.getElementById("readCount");
+            // /saved shows ONLY Saved Books; /read (or /saved#read) shows ONLY Already Read Books
+            let currentView = (window.location.pathname === "/read" || window.location.hash === "#read") ? "read" : "saved";
+
+            function normalizeBookEntry(item) {
+                if (typeof item === "string") {
+                    return { title: item.trim(), author: "", cover: "", pageCount: "", genre: "", id: "" };
+                }
+                return {
+                    id: item.id || "",
+                    title: (item.title || "Untitled").trim(),
+                    author: item.author || (Array.isArray(item.authors) ? item.authors[0] : "") || "",
+                    genre: item.genre || (Array.isArray(item.categories) ? item.categories[0] : "") || "",
+                    cover: (item.cover || item.thumbnail || "").replace(/^http:\/\//i, "https://"),
+                    pageCount: item.pageCount || item.pages || "",
+                    publishedDate: item.publishedDate || item.year || "",
+                    isbn: item.isbn || "",
+                    description: item.description || "",
+                    prices: item.prices || {}
+                };
+            }
+
+            function getSavedBooks() {
+                const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+                const legacy = JSON.parse(localStorage.getItem(LEGACY_SAVED_KEY) || "[]");
+                const merged = raw.map(normalizeBookEntry);
+                legacy.forEach(item => {
+                    const entry = normalizeBookEntry(item);
+                    if (entry.title && !merged.some(b => b.title.toLowerCase() === entry.title.toLowerCase())) {
+                        merged.push(entry);
+                    }
+                });
+                return merged;
+            }
+
+            function getReadBooks() {
+                const raw = JSON.parse(localStorage.getItem(READ_KEY) || "[]");
+                return raw.map(normalizeBookEntry).filter(b => b.title);
+            }
+
+            function saveSavedBooks(list) {
+                localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+                localStorage.removeItem(LEGACY_SAVED_KEY);
+            }
+
+            function saveReadBooks(list) {
+                localStorage.setItem(READ_KEY, JSON.stringify(list));
+            }
+
+            function buildDetailsUrl(book) {
+                const params = new URLSearchParams();
+                if (book.id) params.set("id", book.id);
+                if (book.title) params.set("title", book.title);
+                return "/details?" + params.toString();
+            }
+
+            function buildCard(book, columnType) {
+                const card = document.createElement("div");
+                card.className = "rp-col-card";
+
+                const coverLink = document.createElement("a");
+                coverLink.href = buildDetailsUrl(book);
+                coverLink.className = "rp-col-cover";
+                coverLink.addEventListener("click", () => {
+                    sessionStorage.setItem("readprintSelectedBook", JSON.stringify(book));
+                });
+
+                const img = document.createElement("img");
+                img.src = book.cover || "/static/cover-placeholder.svg";
+                img.alt = book.title;
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.src = "/static/cover-placeholder.svg";
+                };
+                coverLink.appendChild(img);
+
+                const body = document.createElement("div");
+                body.className = "rp-col-body";
+
+                const top = document.createElement("div");
+
+                const titleLabel = document.createElement("span");
+                titleLabel.style.cssText = "display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#b15f00;margin-bottom:2px;";
+                titleLabel.textContent = "Book Name";
+                top.appendChild(titleLabel);
+
+                const titleLink = document.createElement("a");
+                titleLink.href = buildDetailsUrl(book);
+                titleLink.className = "rp-col-book-title";
+                titleLink.textContent = book.title || "Untitled Book";
+                titleLink.addEventListener("click", () => {
+                    sessionStorage.setItem("readprintSelectedBook", JSON.stringify(book));
+                });
+                top.appendChild(titleLink);
+
+                const authorP = document.createElement("p");
+                authorP.className = "rp-col-book-author";
+                authorP.textContent = book.author ? ("by " + book.author) : "Author unknown";
+                top.appendChild(authorP);
+
+                const meta = document.createElement("div");
+                meta.className = "rp-col-meta";
+
+                const pagesSpan = document.createElement("span");
+                const pc = book.pageCount && String(book.pageCount) !== "—";
+                pagesSpan.textContent = pc ? ("📄 " + String(book.pageCount).replace(/\s*pages?/i, "") + " pages") : "📄 Pages pending";
+                meta.appendChild(pagesSpan);
+
+                if (book.genre) {
+                    const genreSpan = document.createElement("span");
+                    genreSpan.textContent = book.genre;
+                    meta.appendChild(genreSpan);
+                }
+                top.appendChild(meta);
+
+                const actions = document.createElement("div");
+                actions.className = "rp-col-actions";
+
+                if (columnType === "saved") {
+                    const markReadBtn = document.createElement("button");
+                    markReadBtn.type = "button";
+                    markReadBtn.className = "rp-col-btn primary";
+                    markReadBtn.textContent = "✓ Mark as Read";
+                    markReadBtn.addEventListener("click", () => {
+                        const saved = getSavedBooks().filter(b => b.title.toLowerCase() !== book.title.toLowerCase());
+                        const read = getReadBooks();
+                        if (!read.some(b => b.title.toLowerCase() === book.title.toLowerCase())) {
+                            read.unshift(book);
+                        }
+                        saveSavedBooks(saved);
+                        saveReadBooks(read);
+                        renderAll();
+                    });
+                    actions.appendChild(markReadBtn);
+                } else {
+                    const moveBackBtn = document.createElement("button");
+                    moveBackBtn.type = "button";
+                    moveBackBtn.className = "rp-col-btn primary";
+                    moveBackBtn.textContent = "↩ Move to Saved";
+                    moveBackBtn.addEventListener("click", () => {
+                        const read = getReadBooks().filter(b => b.title.toLowerCase() !== book.title.toLowerCase());
+                        const saved = getSavedBooks();
+                        if (!saved.some(b => b.title.toLowerCase() === book.title.toLowerCase())) {
+                            saved.unshift(book);
+                        }
+                        saveReadBooks(read);
+                        saveSavedBooks(saved);
+                        renderAll();
+                    });
+                    actions.appendChild(moveBackBtn);
+                }
+
+                const removeBtn = document.createElement("button");
+                removeBtn.type = "button";
+                removeBtn.className = "rp-col-btn";
+                removeBtn.textContent = "Remove";
+                removeBtn.addEventListener("click", () => {
+                    if (columnType === "saved") {
+                        saveSavedBooks(getSavedBooks().filter(b => b.title.toLowerCase() !== book.title.toLowerCase()));
+                    } else {
+                        saveReadBooks(getReadBooks().filter(b => b.title.toLowerCase() !== book.title.toLowerCase()));
+                    }
+                    renderAll();
+                });
+                actions.appendChild(removeBtn);
+
+                body.appendChild(top);
+                body.appendChild(actions);
+
+                card.appendChild(coverLink);
+                card.appendChild(body);
+                return card;
+            }
+
+            function renderColumn(container, list, columnType, emptyMsg) {
+                container.innerHTML = "";
+                if (!list.length) {
+                    const empty = document.createElement("div");
+                    empty.className = "rp-col-empty";
+                    empty.innerHTML = `<p>${emptyMsg}</p><a href="/explore">Explore Books →</a>`;
+                    container.appendChild(empty);
+                    return;
+                }
+                list.forEach(book => container.appendChild(buildCard(book, columnType)));
+            }
+
+            const enrichedTitles = new Set();
+
+            async function enrichMissingMetadata(list, storageKey) {
+                let changed = false;
+                for (const book of list) {
+                    const needsMeta = !book.author || !book.cover || !book.pageCount || String(book.pageCount) === "—";
+                    if (!needsMeta || enrichedTitles.has(book.title.toLowerCase())) continue;
+                    enrichedTitles.add(book.title.toLowerCase());
+                    try {
+                        const res = await fetch("/api/search?q=" + encodeURIComponent(book.title) + "&max_results=1");
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        const first = (data.books || [])[0];
+                        if (!first) continue;
+                        if (!book.id && first.id) { book.id = first.id; changed = true; }
+                        if (!book.author && first.authors && first.authors[0]) { book.author = first.authors[0]; changed = true; }
+                        if (!book.cover && first.thumbnail) { book.cover = first.thumbnail.replace(/^http:\/\//i, "https://"); changed = true; }
+                        if ((!book.pageCount || String(book.pageCount) === "—") && first.pageCount) { book.pageCount = first.pageCount; changed = true; }
+                        if (!book.genre && first.categories && first.categories[0]) { book.genre = first.categories[0]; changed = true; }
+                    } catch { }
+                }
+                if (changed) {
+                    localStorage.setItem(storageKey, JSON.stringify(list));
+                    renderAll(false);
+                }
+            }
+
+            function renderAll(triggerEnrich = true) {
+                const saved = getSavedBooks();
+                const read = getReadBooks();
+
+                savedCountEl.textContent = String(saved.length);
+                readCountEl.textContent = String(read.length);
+
+                renderColumn(
+                    savedListEl,
+                    saved,
+                    "saved",
+                    "No books saved to read yet. Bookmark any book from Home, Explore, or Genres."
+                );
+                renderColumn(
+                    readListEl,
+                    read,
+                    "read",
+                    "No books marked as read yet. Click <strong>Mark as Read</strong> on any book or saved item."
+                );
+
+                // Always keep the two columns visible so both Saved and Read Books columns are easy to see
+                applyColumnView(currentView);
+
+                if (triggerEnrich) {
+                    enrichMissingMetadata(saved, SAVED_KEY);
+                    enrichMissingMetadata(read, READ_KEY);
+                }
+            }
+
+            function applyColumnView(mode) {
+                currentView = mode === "read" ? "read" : "saved";
+                if (viewEmpty) {
+                    viewEmpty.classList.remove("show");
+                    viewEmpty.style.display = "none";
+                }
+                if (viewPopulated) {
+                    viewPopulated.style.display = "grid";
+                    viewPopulated.style.gridTemplateColumns = "1fr";
+                    viewPopulated.style.maxWidth = "860px";
+                    viewPopulated.style.opacity = "1";
+                }
+
+                if (btnSaved) btnSaved.classList.toggle("active", currentView === "saved");
+                if (btnRead) btnRead.classList.toggle("active", currentView === "read");
+
+                const navSaved = document.getElementById("navSaved");
+                const navRead = document.getElementById("navRead");
+                if (navSaved) navSaved.classList.toggle("active", currentView === "saved");
+                if (navRead) navRead.classList.toggle("active", currentView === "read");
+
+                if (currentView === "saved") {
+                    if (shelfHeading) shelfHeading.textContent = "My Saved Books";
+                    if (shelfSubtitle) shelfSubtitle.textContent = "Books you have saved to read next.";
+                    if (colSaved) colSaved.style.display = "block";
+                    if (colRead) colRead.style.display = "none";
+                } else {
+                    if (shelfHeading) shelfHeading.textContent = "Already Read Books";
+                    if (shelfSubtitle) shelfSubtitle.textContent = "Books you have finished reading.";
+                    if (colSaved) colSaved.style.display = "none";
+                    if (colRead) colRead.style.display = "block";
+                }
+            }
+
+            if (btnSaved) btnSaved.addEventListener("click", () => applyColumnView("saved"));
+            if (btnRead) btnRead.addEventListener("click", () => applyColumnView("read"));
+
+            renderAll(true);
+
+        });
+
+    </script>
+    <script src="/static/app.js?v=6"></script>
+
+</body>
+
+</html>
